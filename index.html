@@ -331,6 +331,30 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .callstrip .cta-row{margin-top:0}
 .lead .contact-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
 .floatbar{display:none}
+
+/* floating WhatsApp button */
+.wa-float{position:fixed;left:20px;z-index:70;
+  bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  display:flex;align-items:center;gap:10px;text-decoration:none;
+  background:linear-gradient(135deg,#2be07a,#1eb85c);color:#04331a;
+  font-family:"Rubik","Heebo",sans-serif;font-weight:800;font-size:1rem;
+  padding:13px 20px 13px 16px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.35);
+  box-shadow:0 0 26px rgba(37,211,102,.55),0 14px 34px rgba(0,0,0,.5);
+  transition:transform .15s,box-shadow .2s}
+.wa-float::before{content:"";position:absolute;inset:0;border-radius:inherit;
+  border:2px solid rgba(37,211,102,.65);pointer-events:none;
+  animation:wa-pulse 2.4s ease-out infinite}
+@keyframes wa-pulse{0%{transform:scale(1);opacity:.75}70%{transform:scale(1.16);opacity:0}100%{transform:scale(1.16);opacity:0}}
+.wa-float:hover{transform:translateY(-2px);
+  box-shadow:0 0 38px rgba(37,211,102,.8),0 16px 38px rgba(0,0,0,.5)}
+.wa-float:active{transform:scale(.97)}
+.wa-float svg{flex:none;color:#fff;filter:drop-shadow(0 1px 2px rgba(4,51,26,.45))}
+@media (max-width:860px){
+  .wa-float{left:14px;width:58px;height:58px;padding:0;justify-content:center;border-radius:50%;
+    bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .wa-float .wa-float-label{display:none}
+}
 .btn-light{background:rgba(168,85,247,.12);color:#fff;border:1.5px solid rgba(192,132,252,.6)}
 .btn-light:hover{background:rgba(168,85,247,.24);box-shadow:0 0 20px rgba(168,85,247,.45)}
 
@@ -698,6 +722,8 @@ a[href^="tel:"]>*,a[href^="https://api.whatsapp.com/"]>*{pointer-events:none}
   <a class="btn btn-amber" href="tel:+972524015940"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>חיוג <span class="ltr">052-401-5940</span></a>
   <a class="btn btn-wa" href="https://api.whatsapp.com/send?phone=972524015940&amp;text=%D7%94%D7%99%D7%99%20GT%20Marketing%2C%20%D7%A8%D7%90%D7%99%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%93%D7%A3%20%D7%A9%D7%9C%D7%9B%D7%9D%20%D7%95%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%20%D7%91%D7%94%D7%A6%D7%A2%D7%AA%20%D7%9E%D7%97%D7%99%D7%A8%20%D7%9C%D7%A7%D7%95%D7%A4%D7%94%20%D7%A8%D7%95%D7%A9%D7%9E%D7%AA%20%D7%9C%D7%A2%D7%A1%D7%A7.%20%D7%90%D7%A4%D7%A9%D7%A8%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%3F"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.8 8.2c.2-.5.5-.5.8-.5h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2 0 .5-.2.7l-.6.7a6.6 6.6 0 0 0 2.6 2.6l.7-.6c.2-.2.5-.3.7-.2l1.9.8c.5.2.5.4.5.6v.6c0 .3-.2.6-.7.8-3.9 1.2-9.4-4.3-8.2-8.2.1-.3.3-.6.5-.7z" fill="currentColor"/></svg>וואטסאפ</a>
 </div>
+
+<a class="wa-float" href="https://api.whatsapp.com/send?phone=972524015940&amp;text=%D7%94%D7%99%D7%99%20GT%20Marketing%2C%20%D7%A8%D7%90%D7%99%D7%AA%D7%99%20%D7%90%D7%AA%20%D7%94%D7%93%D7%A3%20%D7%A9%D7%9C%D7%9B%D7%9D%20%D7%95%D7%90%D7%A0%D7%99%20%D7%9E%D7%A2%D7%95%D7%A0%D7%99%D7%99%D7%9F%20%D7%91%D7%94%D7%A6%D7%A2%D7%AA%20%D7%9E%D7%97%D7%99%D7%A8%20%D7%9C%D7%A7%D7%95%D7%A4%D7%94%20%D7%A8%D7%95%D7%A9%D7%9E%D7%AA%20%D7%9C%D7%A2%D7%A1%D7%A7.%20%D7%90%D7%A4%D7%A9%D7%A8%20%D7%A4%D7%A8%D7%98%D7%99%D7%9D%3F" aria-label="שליחת הודעת וואטסאפ ל־GT Marketing במספר 052-401-5940"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M8.8 8.2c.2-.5.5-.5.8-.5h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2 0 .5-.2.7l-.6.7a6.6 6.6 0 0 0 2.6 2.6l.7-.6c.2-.2.5-.3.7-.2l1.9.8c.5.2.5.4.5.6v.6c0 .3-.2.6-.7.8-3.9 1.2-9.4-4.3-8.2-8.2.1-.3.3-.6.5-.7z" fill="currentColor"/></svg><span class="wa-float-label">דברו איתנו בוואטסאפ</span></a>
 
 <div class="toast" id="toast" aria-live="polite"><span id="toast-text"></span></div>
 
