@@ -205,7 +205,7 @@ footer .legal{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:22px}footer .l
 .nums li.big{grid-column:span 3}
 .nums small{display:block;font-size:14px;font-weight:700;line-height:1.2}
 .nums b{display:block;font-size:clamp(32px,9vw,48px);font-weight:900;color:var(--acc);line-height:1.1;font-variant-numeric:tabular-nums}
-.nums span{display:block;font-size:14px;line-height:1.35;margin-top:4px}
+.nums li>span{display:block;font-size:14px;line-height:1.35;margin-top:4px}
 @media(min-width:860px){.nums{grid-template-columns:repeat(5,minmax(0,1fr))}.nums li,.nums li.big{grid-column:auto}}
 .setup{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none}
 .setup li{flex:1 1 92px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;background:var(--tint);border-radius:14px;padding:12px 6px;font-size:14px;font-weight:700;line-height:1.3;color:var(--ink)}
@@ -237,6 +237,52 @@ footer .legal{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:22px}footer .l
 .quote-card{margin:0;border:1px solid var(--line);border-radius:18px;padding:20px;background:#fff}
 .quote-card figcaption{margin-top:12px;font-weight:700}
 .picked{margin-top:12px;background:var(--acc-soft);border-radius:12px;padding:8px 14px;font-size:15px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.motion{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:12px;padding:6px 16px;border-radius:99px;border:1px solid var(--line);background:#fff;font-size:14px;font-weight:700;cursor:pointer}
+.motion svg{width:14px;height:14px;fill:var(--acc)}
+.trk,.rip{display:none}
+.flow i,.setup li{position:relative}
+/* movement: only for people who have not asked for less of it; nothing is ever hidden while it waits */
+@media(prefers-reduced-motion:no-preference){
+.trk{display:block;position:absolute;pointer-events:none;opacity:0;font-style:normal;background:radial-gradient(circle,#fff 0 2px,var(--glow) 3px 6px,rgba(180,92,255,.35) 7px 8px,transparent 9px) no-repeat center top/18px 18px}
+.rip{display:block;position:absolute;pointer-events:none;width:24px;height:24px;box-sizing:border-box;border-radius:50%;border:3px solid var(--glow);opacity:0;inset-inline-start:-1px;top:1px}
+.flow .trk{inset-inline-start:19px;top:56px;bottom:-4px;width:18px}
+.ns .trk{inset-inline-start:1px;top:14px;bottom:-4px;width:18px}
+.anim.wait>li{transform:translateY(36px) scale(.84)}
+.anim.run>li{animation:pop .75s cubic-bezier(.2,1.6,.35,1) both;animation-delay:calc(var(--k,0)*.14s)}
+.flow.wait i,.setup.wait svg{transform:scale(.3) rotate(-60deg)}
+.flow.run i{animation:spin .8s cubic-bezier(.2,1.6,.35,1) both;animation-delay:calc(var(--k)*.14s + .1s)}
+.flow.run.live i{animation:spin .8s cubic-bezier(.2,1.6,.35,1) both calc(var(--k)*.14s + .1s),beat 4.8s ease-in-out infinite calc(var(--k)*1.2s + 1.2s)}
+.flow.run.live i::after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid var(--glow);opacity:0;animation:ring 4.8s ease-out infinite calc(var(--k)*1.2s + 1.2s)}
+.flow.run.live .trk{animation:down 4.8s linear infinite calc(var(--k)*1.2s + 1.2s)}
+.setup.run svg{animation:spin .7s cubic-bezier(.2,1.6,.35,1) both;animation-delay:calc(var(--k)*.14s + .1s)}
+.setup.run.live svg{animation:spin .7s cubic-bezier(.2,1.6,.35,1) both calc(var(--k)*.14s + .1s),hop 2.7s ease-in-out infinite calc(var(--k)*.45s + 1.1s)}
+.setup.run.live li::after{content:"";position:absolute;inset:0;border-radius:14px;border:3px solid var(--glow);opacity:0;animation:glow 2.7s ease-in-out infinite calc(var(--k)*.45s + 1.1s)}
+.ns.run.live .trk{animation:down 4.8s linear infinite calc(var(--k)*1.2s + .9s)}
+.ns.run.live .rip{animation:wave 4.8s ease-out infinite calc(var(--k)*1.2s + .9s)}
+.ns.run small{animation:zoom .6s cubic-bezier(.2,1.6,.35,1) both calc(var(--k)*.14s + .35s)}
+.nums.run b{animation:bump .5s ease-out 1.8s}
+}
+@media(prefers-reduced-motion:no-preference) and (min-width:860px){
+.flow .trk{inset-inline-start:calc(50% + 34px);inset-inline-end:calc(34px - 50%);top:19px;bottom:auto;height:18px;width:auto;background-position:right center}
+.ns .trk{inset-inline-start:18px;inset-inline-end:-18px;top:3px;bottom:auto;height:18px;width:auto;background-position:right center}
+.ns .rip{inset-inline-start:0}
+.flow.run.live .trk,.ns.run.live .trk{animation-name:side}
+}
+.nomo .anim *,.nomo .anim *::after{animation:none!important}
+.nomo .anim>li{animation:none!important;transform:none!important}
+.nomo .trk,.nomo .rip{display:none}
+@keyframes zoom{from{transform:scale(.3)}to{transform:none}}
+@keyframes pop{from{transform:translateY(36px) scale(.84)}to{transform:none}}
+@keyframes spin{from{transform:scale(.3) rotate(-60deg)}to{transform:none}}
+@keyframes beat{0%,16%,100%{transform:none}7%{transform:scale(1.22)}}
+@keyframes ring{0%{transform:scale(1);opacity:.95}24%{transform:scale(1.75);opacity:0}100%{transform:scale(1.75);opacity:0}}
+@keyframes down{0%{opacity:1;transform:translateY(0)}25%{opacity:1;transform:translateY(calc(100% - 18px))}27%,100%{opacity:0;transform:translateY(calc(100% - 18px))}}
+@keyframes side{0%{opacity:1;transform:translateX(0)}25%{opacity:1;transform:translateX(calc(18px - 100%))}27%,100%{opacity:0;transform:translateX(calc(18px - 100%))}}
+@keyframes wave{0%{transform:scale(1);opacity:1}28%{transform:scale(2.3);opacity:0}100%{transform:scale(2.3);opacity:0}}
+@keyframes hop{0%,22%,100%{transform:none}10%{transform:translateY(-10px) scale(1.22)}}
+@keyframes glow{0%,30%,100%{opacity:0}10%{opacity:1}}
+@keyframes bump{40%{transform:scale(1.18)}}
 footer picture img{width:100%;height:auto;max-height:340px;object-fit:cover;object-position:left bottom}
 
 #stage{position:fixed;inset:0;z-index:50;background:#fff;display:flex;flex-direction:column}
@@ -577,6 +623,7 @@ body.staged{overflow:hidden}
         <li>קישור "דילוג לתוכן" בתחילת הדף.</li>
         <li>תיאור בכתב לתמונות.</li>
         <li>תיאור קצר בכתב לכל סרטון. הסרטונים לא מתחילים לבד.</li>
+        <li>הדיאגרמות בדף הבית זזות. אפשר לעצור אותן בכפתור "עצירת האנימציה" שלידן, ומי שהגדיר במכשיר להפחית תנועה לא רואה תנועה. קורא מסך מקבל את המספרים האמיתיים גם בזמן הספירה.</li>
         <li>במסך צר, עד 320 פיקסלים, הדפים מסתדרים בלי גלילה לצדדים.</li>
       </ul>
 
@@ -833,7 +880,7 @@ var picked=0;
 function biz(i){
   picked=i;var b=BIZ[i];
   $("biz-h").textContent=b[1];$("biz-p").textContent=b[2];$("biz-d").hidden=!b[5];
-  $("biz-s").innerHTML=SETUP[i].map(function(x){return '<li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+ICONS[x[0]]+"</svg>"+x[1]+"</li>"}).join("");
+  $("biz-s").innerHTML=SETUP[i].map(function(x,n){return '<li style="--k:'+n+'"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+ICONS[x[0]]+"</svg>"+x[1]+"</li>"}).join("");
   all("#biz button").forEach(function(x,j){x.setAttribute("aria-pressed",String(i===j))});
 }
 BIZ.forEach(function(b,i){var x=el("button","chip",b[0]);x.type="button";x.onclick=function(){biz(i)};$("biz").appendChild(x)});
@@ -851,6 +898,57 @@ all("[data-fact]").forEach(function(li){var v=String(FACTS[li.getAttribute("data
   var f=el("figure");f.className="quote-card";f.appendChild(el("blockquote",null,q.text));f.appendChild(el("figcaption",null,q.business?q.name+", "+q.business:q.name));
   $("quote-list").appendChild(f);$("quotes").hidden=false;
 });
+
+/* movement on the home page: starts when a diagram is on screen, can be stopped, and is skipped for reduced motion */
+(function(){
+  if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  var nums=document.querySelector(".nums"),flow=document.querySelector(".flow"),ns=document.querySelector(".ns"),setup=$("biz-s"),stopped=false,buttons=[];
+  [flow,ns].forEach(function(list){[].forEach.call(list.children,function(li,i){
+    li.style.setProperty("--k",i);
+    if(i<list.children.length-1){var t=el("em");t.className="trk";t.setAttribute("aria-hidden","true");li.appendChild(t)}
+    if(list===ns){var r=el("em");r.className="rip";r.setAttribute("aria-hidden","true");li.appendChild(r)}
+  })});
+  var counters=[];
+  [].filter.call(nums.children,function(li){return !li.hidden}).forEach(function(li,i){
+    li.style.setProperty("--k",i);
+    var b=li.querySelector("b"),t=b.textContent;
+    if(!/^[\d,]+$/.test(t))return;
+    /* screen readers get the real figure at once; only the copy on screen counts up */
+    var real=el("span",null,t),shown=el("span",null,t);real.className="sr";shown.setAttribute("aria-hidden","true");
+    b.textContent="";b.appendChild(real);b.appendChild(shown);counters.push({node:shown,text:t,n:+t.replace(/,/g,"")});
+  });
+  function count(){
+    counters.forEach(function(c){
+      var start=null;c.node.textContent="0";
+      requestAnimationFrame(function tick(now){
+        if(start===null)start=now;
+        var p=Math.min(1,(now-start)/1800);
+        if(p<1&&!stopped){c.node.textContent=Math.round(c.n*(1-Math.pow(1-p,3))).toLocaleString("en-US");requestAnimationFrame(tick)}else c.node.textContent=c.text;
+      });
+    });
+    setTimeout(function(){counters.forEach(function(c){c.node.textContent=c.text})},2600);
+  }
+  var io=new IntersectionObserver(function(list){list.forEach(function(e){
+    var box=e.target,seen=box.classList.contains("run");
+    if(e.isIntersecting&&!stopped){
+      if(!seen){box.classList.remove("wait");box.classList.add("run");if(box===nums)count()}
+      box.classList.add("live");
+    }else{box.classList.remove("live");if(!seen&&!stopped)box.classList.add("wait")}
+  })},{threshold:.15});
+  [nums,setup,flow,ns].forEach(function(box){box.classList.add("anim");io.observe(box)});
+  var PAUSE='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg>',PLAY='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg>';
+  function label(b){b.innerHTML=(stopped?PLAY:PAUSE)+(stopped?"הפעלת האנימציה":"עצירת האנימציה")}
+  [setup,flow,ns].forEach(function(box){
+    var b=el("button");b.type="button";b.className="motion";label(b);buttons.push(b);
+    box.closest("section").querySelector("h2").insertAdjacentElement("afterend",b);
+    b.onclick=function(){
+      stopped=!stopped;document.documentElement.classList.toggle("nomo",stopped);
+      if(stopped){[nums,setup,flow,ns].forEach(function(x){x.classList.remove("wait")});counters.forEach(function(c){c.node.textContent=c.text})}
+      else [nums,setup,flow,ns].forEach(function(x){io.unobserve(x);io.observe(x)});
+      buttons.forEach(label);
+    };
+  });
+})();
 
 /* the demo opens over the site */
 var frame=null,opener=null;
