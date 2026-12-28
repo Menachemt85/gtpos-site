@@ -15,7 +15,7 @@ window.GT_ADS = { id: "", whatsapp: "", call: "" }; /* id: "AW-XXXXXXXXXX", what
   gtag("config", c.id);
   document.addEventListener("click", function (e) {
     var a = e.target.closest ? e.target.closest("a[href]") : null;
-    if (!a) return;
+    if (!a || a.hasAttribute("data-service") || a.hasAttribute("data-hot")) return; /* support calls are not sales leads */
     var h = a.getAttribute("href"), label = h.indexOf("https://wa.me/") === 0 ? c.whatsapp : h.indexOf("tel:") === 0 ? c.call : "";
     if (label) gtag("event", "conversion", { send_to: c.id + "/" + label, transport_type: "beacon" });
   }, true);

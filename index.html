@@ -46,7 +46,10 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);border-
 .bar{display:flex;align-items:center;gap:10px;min-height:60px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:700;font-size:15px;line-height:1.2}
 .brand img{height:42px;width:auto}
-.tools{display:none;gap:8px;margin-inline-start:auto}
+.tools{display:none;gap:8px}
+.cust{margin-inline-start:auto;display:inline-flex;align-items:center;min-height:44px;padding:4px 14px;border-radius:99px;border:1px solid var(--line);font-size:14px;font-weight:700;text-decoration:none;color:var(--ink);white-space:nowrap}
+.cust[aria-current=page]{background:var(--ink);color:#fff}
+@media(max-width:359px){.brand{font-size:13px;gap:6px}.brand img{height:34px}.cust{padding:4px 9px;font-size:13px}}
 .tools .btn{min-height:40px;padding:6px 14px;font-size:15px;white-space:nowrap}
 nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-bottom:8px}
 nav::-webkit-scrollbar{display:none}
@@ -56,7 +59,8 @@ nav a[aria-current=page]{background:var(--ink);color:#fff}
 .dock .btn{min-height:48px;padding:6px 8px;font-size:16px}
 @media(max-width:759px){body{padding-bottom:66px}}
 @media(min-width:760px){.tools{display:flex}.dock{display:none}}
-@media(min-width:1000px){.head{display:flex;align-items:center;gap:18px}.head .bar{flex:1}.head .bar{display:contents}.head .brand{order:1}.head nav{order:2;padding:0;margin-inline-start:12px}.head .tools{order:3}.head{min-height:66px}nav a{flex:none;padding:8px 14px;font-size:16px}}
+@media(min-width:1000px) and (max-width:1139px){.head .tools .btn.ghost{display:none}}
+@media(min-width:1000px){.head{display:flex;align-items:center;gap:18px}.head .bar{flex:1}.head .bar{display:contents}.head .brand{order:1}.head nav{order:2;padding:0;margin-inline-start:12px}.head .cust{order:3}.head .tools{order:4}.head{min-height:66px}nav a{flex:none;padding:8px 14px;font-size:16px}}
 
 /* hardware hero */
 .night{background:var(--ink);color:#fff}
@@ -283,6 +287,10 @@ footer .legal{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:22px}footer .l
 @keyframes hop{0%,22%,100%{transform:none}10%{transform:translateY(-10px) scale(1.22)}}
 @keyframes glow{0%,30%,100%{opacity:0}10%{opacity:1}}
 @keyframes bump{40%{transform:scale(1.18)}}
+.pay{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.pay li{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;border:1px solid var(--line);border-radius:14px;padding:14px 6px;font-size:14px;font-weight:700;line-height:1.25;background:#fff}
+.pay svg{width:28px;height:28px;fill:none;stroke:var(--acc);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(min-width:1000px){.pay{grid-template-columns:repeat(9,minmax(0,1fr))}}
 footer picture img{width:100%;height:auto;max-height:340px;object-fit:cover;object-position:left bottom}
 
 #stage{position:fixed;inset:0;z-index:50;background:#fff;display:flex;flex-direction:column}
@@ -301,6 +309,7 @@ body.staged{overflow:hidden}
   <div class="wrap head">
     <div class="bar">
       <a class="brand" href="#home"><img src="logo.webp" alt="GT Marketing" width="65" height="42">קופות רושמות<br>ומסופי אשראי</a>
+      <a class="cust" href="#service">כבר לקוח?</a>
       <div class="tools">
         <a class="btn ghost" data-call>חיוג <span class="num" data-num></span></a>
         <a class="btn" href="#quote">הצעת מחיר</a>
@@ -413,6 +422,24 @@ body.staged{overflow:hidden}
         <figure><img src="pics/eq-synq-front.webp" alt="מסוף SYNQPAY עם מסך סליקה בעברית" loading="lazy"><figcaption><b>מסוף SYNQPAY</b>עסקה, ביטול ובירור יתרה בלחיצה.</figcaption></figure>
         <figure><img src="pics/eq-synq-side.webp" alt="מסוף SYNQPAY מהצד, עם קורא כרטיסים" loading="lazy"><figcaption><b>סליקה בכל דרך</b>מגע, שבב ופס מגנטי, במסוף קטן שנכנס ליד.</figcaption></figure>
       </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>אמצעי תשלום</h2>
+      <ul class="pay">
+        <li style="--k:0"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.500" y="5" width="19" height="14" rx="2.500"/><path d="M2.500 9.500h19M6 15h4"/></svg><span><bdi>ויזה</bdi></span></li>
+        <li style="--k:1"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.500" y="5" width="19" height="14" rx="2.500"/><path d="M2.500 9.500h19M6 15h4"/></svg><span><bdi>מאסטרקארד</bdi></span></li>
+        <li style="--k:2"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.500" y="5" width="19" height="14" rx="2.500"/><path d="M2.500 9.500h19M6 15h4"/></svg><span><bdi>אמריקן אקספרס</bdi></span></li>
+        <li style="--k:3"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.500" y="5" width="19" height="14" rx="2.500"/><path d="M2.500 9.500h19M6 15h4"/></svg><span><bdi>דיינרס</bdi></span></li>
+        <li style="--k:4"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="7" y="2.500" width="10" height="19" rx="2.500"/><path d="M11 18h2"/></svg><span><bdi>Apple Pay</bdi></span></li>
+        <li style="--k:5"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="7" y="2.500" width="10" height="19" rx="2.500"/><path d="M11 18h2"/></svg><span><bdi>Google Pay</bdi></span></li>
+        <li style="--k:6"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="7" y="2.500" width="10" height="19" rx="2.500"/><path d="M11 18h2"/></svg><span><bdi>ביט</bdi></span></li>
+        <li style="--k:7"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.500" y="5" width="19" height="14" rx="2.500"/><path d="M7 8.500v2.500a1.500 1.500 0 0 0 3 0V8.500M8.500 8.500v7M16 15.500v-7c-1.600.6-2.300 2-2.300 3.800h2.300"/></svg><span><bdi>תן ביס</bdi></span></li>
+        <li style="--k:8"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.500" y="5" width="19" height="14" rx="2.500"/><path d="M7 8.500v2.500a1.500 1.500 0 0 0 3 0V8.500M8.500 8.500v7M16 15.500v-7c-1.600.6-2.300 2-2.300 3.800h2.300"/></svg><span><bdi>סיבוס</bdi></span></li>
+      </ul>
+      <p class="fine" style="margin-top:12px">מה שזמין בפועל תלוי במסוף ובהסכם הסליקה של העסק.</p>
     </div>
   </section>
 
@@ -609,6 +636,20 @@ body.staged{overflow:hidden}
 </div>
 
 
+<!-- service: existing customers, kept apart from sales -->
+<div data-view="service" hidden>
+  <section>
+    <div class="wrap doc">
+      <h1>כבר לקוח? שירות ותמיכה</h1>
+      <p class="lead">תקלה, שאלה או שינוי בקופה או במסוף: פונים אלינו כאן.</p>
+      <div class="row" style="margin-top:22px"><a class="btn wa" data-service data-wa="בקשת שירות, לקוח קיים.&#10;שם העסק: &#10;מה קרה: " target="_blank" rel="noopener">וואטסאפ לשירות</a><a class="btn ghost" data-service data-hot-call>חיוג לתמיכה</a></div>
+      <p style="margin-top:16px">מספר התמיכה: <a data-service data-hot class="num"></a></p>
+      <p>כדאי לכתוב את שם העסק ומה קרה, ואם אפשר לצרף צילום של המסך.</p>
+      <p style="margin-top:26px">עוד לא לקוחות? <a href="#quote">להצעת מחיר</a></p>
+    </div>
+  </section>
+</div>
+
 <!-- accessibility statement -->
 <div data-view="accessibility" hidden>
   <section>
@@ -666,6 +707,7 @@ body.staged{overflow:hidden}
       <p>לא חובה לפי חוק למסור פרטים, והמסירה תלויה ברצונכם. הפרטים שממלאים (שם, טלפון וסוג העסק, ואם רוצים גם שם העסק, עיר, מה צריך, ציוד והערות) לא נשלחים לשרת של האתר ולא נשמרים בו.</p>
       <p>בלחיצה על השליחה נפתחת הודעת וואטסאפ עם הפרטים, והם מגיעים אל GT Marketing רק אם תשלחו אותה. אפשר גם להעתיק את הטקסט ולשלוח בדרך אחרת. אנחנו משתמשים בפרטים כדי לחזור אליכם עם הצעה. בלי טלפון או וואטסאפ לא נוכל לחזור אליכם.</p>
       <p>ההודעה עוברת דרך וואטסאפ, שירות של חברת Meta, לפי מדיניות הפרטיות שלה.</p>
+      <p>גם כפתור הוואטסאפ בדף השירות ללקוחות רק פותח הודעה מוכנה. מה שתכתבו בה מגיע אלינו רק אם תשלחו אותה, ומשמש לטיפול בפנייה.</p>
 
       <h2>מה נשמר בדפדפן שלכם</h2>
       <p data-ads="off">האתר לא שומר עוגיות (cookies).</p>
@@ -696,7 +738,7 @@ body.staged{overflow:hidden}
     <p>דברו איתנו, ונגיד בכנות מה צריך ומה לא.</p>
     <div class="row"><a class="btn wa" data-wa target="_blank" rel="noopener">וואטסאפ ל־GT Marketing</a><a class="btn ghost" data-call>חיוג <span class="num" data-num></span></a></div>
     <p>לתמיכה: <a data-hot class="num" style="color:#fff"></a></p>
-    <p class="legal"><a href="#accessibility">הצהרת נגישות</a><a href="#privacy">מדיניות פרטיות</a></p>
+    <p class="legal"><a href="#service">שירות ללקוחות</a><a href="#accessibility">הצהרת נגישות</a><a href="#privacy">מדיניות פרטיות</a></p>
     <small>© GT Marketing. התוכנה GT קופה עדיין לא רשומה ברשות המסים, והקבלות שלה הן לניסיון בלבד. הנתונים בהדגמה ובמסכים של GT קופה מומצאים.</small>
   </div>
   <picture><source media="(max-width:760px)" srcset="pics/night-tall.webp"><img src="pics/night-wide.webp" alt="" loading="lazy"></picture>
@@ -731,6 +773,7 @@ function wa(text){return "https://wa.me/"+waNum+"?text="+encodeURIComponent(text
 all("[data-wa]").forEach(function(a){a.href=wa(a.getAttribute("data-wa")||hello)});
 all("[data-call]").forEach(function(a){a.href="tel:+"+waNum});
 all("[data-num]").forEach(function(s){s.textContent=shown});
+all("[data-hot-call]").forEach(function(a){a.href="tel:"+hot_});
 all("[data-hot]").forEach(function(a){a.href="tel:"+hot_;a.textContent=hot_.replace(/^(1700)(\d{3})(\d{3})$/,"1-700-$2-$3")});
 
 /* GT kupa demo kinds */
@@ -902,7 +945,7 @@ all("[data-fact]").forEach(function(li){var v=String(FACTS[li.getAttribute("data
 /* movement on the home page: starts when a diagram is on screen, can be stopped, and is skipped for reduced motion */
 (function(){
   if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
-  var nums=document.querySelector(".nums"),flow=document.querySelector(".flow"),ns=document.querySelector(".ns"),setup=$("biz-s"),stopped=false,buttons=[];
+  var nums=document.querySelector(".nums"),flow=document.querySelector(".flow"),ns=document.querySelector(".ns"),setup=$("biz-s"),pay=document.querySelector(".pay"),stopped=false,buttons=[];
   [flow,ns].forEach(function(list){[].forEach.call(list.children,function(li,i){
     li.style.setProperty("--k",i);
     if(i<list.children.length-1){var t=el("em");t.className="trk";t.setAttribute("aria-hidden","true");li.appendChild(t)}
@@ -935,7 +978,7 @@ all("[data-fact]").forEach(function(li){var v=String(FACTS[li.getAttribute("data
       box.classList.add("live");
     }else{box.classList.remove("live");if(!seen&&!stopped)box.classList.add("wait")}
   })},{threshold:.15});
-  [nums,setup,flow,ns].forEach(function(box){box.classList.add("anim");io.observe(box)});
+  [nums,setup,flow,ns,pay].forEach(function(box){box.classList.add("anim");io.observe(box)});
   var PAUSE='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg>',PLAY='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg>';
   function label(b){b.innerHTML=(stopped?PLAY:PAUSE)+(stopped?"הפעלת האנימציה":"עצירת האנימציה")}
   [setup,flow,ns].forEach(function(box){
@@ -943,8 +986,8 @@ all("[data-fact]").forEach(function(li){var v=String(FACTS[li.getAttribute("data
     box.closest("section").querySelector("h2").insertAdjacentElement("afterend",b);
     b.onclick=function(){
       stopped=!stopped;document.documentElement.classList.toggle("nomo",stopped);
-      if(stopped){[nums,setup,flow,ns].forEach(function(x){x.classList.remove("wait")});counters.forEach(function(c){c.node.textContent=c.text})}
-      else [nums,setup,flow,ns].forEach(function(x){io.unobserve(x);io.observe(x)});
+      if(stopped){[nums,setup,flow,ns,pay].forEach(function(x){x.classList.remove("wait")});counters.forEach(function(c){c.node.textContent=c.text})}
+      else [nums,setup,flow,ns,pay].forEach(function(x){io.unobserve(x);io.observe(x)});
       buttons.forEach(label);
     };
   });
@@ -972,15 +1015,15 @@ addEventListener("keydown",function(e){if(e.key==="Escape"&&frame)closeStage()})
 all("[data-open]").forEach(function(b){b.onclick=function(){openStage(b.getAttribute("data-open"),b.getAttribute("data-title"),b)}});
 
 /* views */
-var VIEWS=["home","app","demo","training","videos","quote","accessibility","privacy"];
-var TITLES={app:"GT קופה",demo:"הדגמה",training:"הדרכה",videos:"סרטונים",quote:"הצעת מחיר",accessibility:"הצהרת נגישות",privacy:"מדיניות פרטיות"},HOME=document.title,shown=false;
+var VIEWS=["home","app","demo","training","videos","quote","service","accessibility","privacy"];
+var TITLES={app:"GT קופה",demo:"הדגמה",training:"הדרכה",videos:"סרטונים",quote:"הצעת מחיר",service:"שירות ללקוחות",accessibility:"הצהרת נגישות",privacy:"מדיניות פרטיות"},HOME=document.title,shown=false;
 function heading(){return document.querySelector("[data-view]:not([hidden]) h1")}
 $("skip").onclick=function(e){e.preventDefault();var h=heading();h.tabIndex=-1;h.focus()};
 function show(){
   var v=location.hash.slice(1);if(VIEWS.indexOf(v)<0)v="home";
   closeStage(true);
   all("[data-view]").forEach(function(d){d.hidden=d.getAttribute("data-view")!==v});
-  all("nav a").forEach(function(a){if(a.getAttribute("href")==="#"+v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  all("nav a, .cust").forEach(function(a){if(a.getAttribute("href")==="#"+v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   all("video").forEach(function(x){x.pause()});
   scrollTo({top:0,behavior:"auto"});
   document.title=TITLES[v]?TITLES[v]+" | GT Marketing":HOME;
