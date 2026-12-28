@@ -2,7 +2,9 @@
    While id is empty nothing is loaded from Google and no cookie is set. */
 window.GT_ADS = { id: "", whatsapp: "", call: "" }; /* id: "AW-XXXXXXXXXX", whatsapp/call: conversion labels */
 (function (c) {
-  if (!/^AW-\d+$/.test(c.id)) return;
+  var on = /^AW-\d+$/.test(c.id);
+  [].forEach.call(document.querySelectorAll("[data-ads]"), function (p) { p.hidden = p.getAttribute("data-ads") !== (on ? "on" : "off"); });
+  if (!on) return;
   window.dataLayer = window.dataLayer || [];
   window.gtag = function () { dataLayer.push(arguments); };
   var s = document.createElement("script");

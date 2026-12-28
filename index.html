@@ -175,7 +175,7 @@ details>p{color:var(--mut);padding:0 0 14px;white-space:pre-line}
 @media(min-width:820px){.wall{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .wall figure{margin:0}
 .wall video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:16px;background:#160a2b}
-.wall figcaption{font-weight:700;margin-top:6px}
+.wall figcaption{font-weight:700;margin-top:6px}.wall .vdesc{font-weight:400}
 
 /* quote form */
 .form{max-width:620px;margin-top:8px}
@@ -198,6 +198,14 @@ footer h2{color:#fff}
 footer p{color:#d9ccf4;margin-top:8px}
 footer .btn.ghost{color:#fff;border-color:#c9b3f5}
 footer small{display:block;color:#c3b2e6;font-size:13px;padding-block:22px;line-height:1.5}
+.skip{position:absolute;inset-inline-start:8px;top:-70px;z-index:60;background:#fff;color:var(--ink);border:2px solid var(--acc);border-radius:12px;padding:10px 16px;font-weight:700}
+.skip:focus{top:8px}
+.panel h2{font-size:21px;font-weight:700}
+.vdesc{font-size:14px;color:var(--mut);margin-top:4px}.vdesc summary{cursor:pointer;min-height:32px;display:flex;align-items:center}
+.vnote{color:var(--mut);margin-top:14px;max-width:42em}
+.doc{max-width:44em}.doc .num,.fine .num{white-space:nowrap}.doc h2{font-size:23px;margin-top:30px}.doc p{margin-top:10px}.doc ul{margin:8px 0 0;padding-inline-start:22px}.doc li{margin-top:6px}
+.fine{font-size:14px;color:var(--mut)}
+footer .legal{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:22px}footer .legal a{color:#fff;display:inline-flex;align-items:center;min-height:44px}
 footer picture img{width:100%;height:auto;max-height:340px;object-fit:cover;object-position:left bottom}
 
 #stage{position:fixed;inset:0;z-index:50;background:#fff;display:flex;flex-direction:column}
@@ -211,6 +219,7 @@ body.staged{overflow:hidden}
 </head>
 <body>
 
+<a class="skip" id="skip" href="#main">דילוג לתוכן</a>
 <header>
   <div class="wrap head">
     <div class="bar">
@@ -230,7 +239,7 @@ body.staged{overflow:hidden}
   </div>
 </header>
 
-<main>
+<main id="main">
 
 <!-- home: the business -->
 <div data-view="home">
@@ -433,8 +442,8 @@ body.staged{overflow:hidden}
       <p class="lead">בוחרים סוג עסק ונפתחת קופה עם נתונים מומצאים. אפשר ללחוץ על הכול, ושום דבר לא מתקלקל.</p>
       <div class="kinds" data-kinds="demo"></div>
       <div class="two">
-        <div class="panel"><h3>עם המוצרים שלכם</h3><p>כותבים את שם העסק וכמה מוצרים עם מחיר, והקופה נפתחת איתם.</p><div class="row"><button class="btn" type="button" data-open="demo.html#own" data-title="קופה עם המוצרים שלכם">לפתוח קופה משלי</button></div></div>
-        <div class="panel"><h3>מלצר, מטבח ואתר הזמנות</h3><p>מזמינים כלקוח, ועוברים למסך של המלצר ולמסך של המטבח.</p><div class="row"><button class="btn" type="button" data-open="waiter.html" data-title="מלצר ומטבח">לפתוח את ההדגמה</button></div></div>
+        <div class="panel"><h2>עם המוצרים שלכם</h2><p>כותבים את שם העסק וכמה מוצרים עם מחיר, והקופה נפתחת איתם.</p><div class="row"><button class="btn" type="button" data-open="demo.html#own" data-title="קופה עם המוצרים שלכם">לפתוח קופה משלי</button></div></div>
+        <div class="panel"><h2>מלצר, מטבח ואתר הזמנות</h2><p>מזמינים כלקוח, ועוברים למסך של המלצר ולמסך של המטבח.</p><div class="row"><button class="btn" type="button" data-open="waiter.html" data-title="מלצר ומטבח">לפתוח את ההדגמה</button></div></div>
       </div>
     </div>
   </section>
@@ -470,9 +479,11 @@ body.staged{overflow:hidden}
     <div class="wrap">
       <h1>סרטונים</h1>
       <h2 style="margin-top:28px">סרטון הפתיחה של GT קופה</h2>
-      <video class="opening" id="opening" controls playsinline preload="none"></video>
+      <video class="opening" id="opening" controls playsinline preload="none" aria-label="סרטון הפתיחה של GT קופה"></video>
+      <p class="vnote">בסרטון הפתיחה, 7 שניות: קופה על דלפק, מסך מכירה, תשלום בכרטיס שאושר, קבלה עם נתונים מומצאים והלוגו של GT Marketing.</p>
       <h2 style="margin-top:40px">סרטון לכל סוג עסק</h2>
       <div class="wall" id="wall"></div>
+      <p class="vnote">כל סרטון של סוג עסק נמשך כ־20 שניות, עם קריינות בעברית ועדיין בלי כתוביות. בסופו המשפט "הקופה שיודעת כמה באמת נשאר לכם" והטלפונים 052-401-5940 ו־1-700-705-326.</p>
     </div>
   </section>
 </div>
@@ -496,7 +507,87 @@ body.staged{overflow:hidden}
         <div class="row"><a class="btn wa" id="f-send" target="_blank" rel="noopener">לשלוח את הבקשה בוואטסאפ</a><button class="btn ghost" type="button" id="f-copy">להעתיק את הפרטים</button></div>
         <p class="said" id="f-said" role="status"></p>
         <p>נפתחת הודעת וואטסאפ מוכנה, ונשאר רק ללחוץ "שלח". אפשר גם להתקשר: <a data-call class="num" data-num></a></p>
+        <p class="fine">לא חובה לפי חוק למסור את הפרטים. הם מגיעים אל GT Marketing רק אם תשלחו את ההודעה, ומשמשים כדי לחזור אליכם עם הצעה. <a href="#privacy">מדיניות הפרטיות</a></p>
       </div>
+    </div>
+  </section>
+</div>
+
+
+<!-- accessibility statement -->
+<div data-view="accessibility" hidden>
+  <section>
+    <div class="wrap doc">
+      <h1>הצהרת נגישות</h1>
+      <p class="lead">חשוב לנו שכל אחד יוכל להשתמש באתר. כאן כתוב מה עשינו, מה עוד לא נגיש ואיך בדקנו. עודכן ב־28.12.2026.</p>
+
+      <h2>מה עשינו</h2>
+      <ul>
+        <li>כותרות ואזורים מסודרים, ושם לכל שדה בטופס.</li>
+        <li>לקישורים ולכפתורים אפשר להגיע במקלדת, ומסגרת מסמנת איפה נמצאים.</li>
+        <li>קישור "דילוג לתוכן" בתחילת הדף.</li>
+        <li>תיאור בכתב לתמונות.</li>
+        <li>תיאור קצר בכתב לכל סרטון. הסרטונים לא מתחילים לבד.</li>
+        <li>במסך צר, עד 320 פיקסלים, הדפים מסתדרים בלי גלילה לצדדים.</li>
+      </ul>
+
+      <h2>איך מפעילים את האתר</h2>
+      <ul>
+        <li>מקש Tab עובר לפריט הבא, Shift ו־Tab לקודם, ו־Enter לוחץ.</li>
+        <li>את ההדגמה סוגרים בכפתור "חזרה לאתר" או במקש Esc.</li>
+        <li>להגדלת הטקסט במחשב לוחצים Ctrl ו־+ (במק: Cmd ו־+), ובטלפון צובטים את המסך.</li>
+      </ul>
+
+      <h2>מה עוד לא נגיש</h2>
+      <ul>
+        <li>לסרטונים עם הקריינות אין כתוביות ואין תמליל מלא.</li>
+        <li>ההדגמה, התרגול ומסכי המלצר והמטבח הם מסכים של תוכנת קופה, עם הרבה כפתורים קטנים והודעות שמתחלפות. לא בדקנו אותם במלואם, ויכול להיות שקשה להשתמש בהם עם קורא מסך או רק במקלדת.</li>
+        <li>לא בדקנו את האתר עם קורא מסך, והוא לא נבדק על ידי מורשה נגישות.</li>
+      </ul>
+      <p>צריכים משהו מאלה בדרך אחרת? נסביר לכם בטלפון או בוואטסאפ.</p>
+
+      <h2>איך בדקנו</h2>
+      <p>ב־28.12.2026 בדקנו את הדפים בכלי אוטומטי (axe-core) מול כללי WCAG 2.0 ו־2.1 ברמה AA, ובדקנו בעצמנו שימוש במקלדת ותצוגה במסך צר. תקן ישראלי 5568 מבוסס על WCAG 2.0. כלי אוטומטי לא מוצא כל בעיה, ולכן איננו מצהירים שהאתר עומד בתקן במלואו.</p>
+
+      <h2>נתקלתם בבעיה?</h2>
+      <p>כתבו לנו בוואטסאפ או התקשרו, וספרו באיזה עמוד ומה לא עבד.</p>
+      <p>GT Marketing, טלפון ווואטסאפ: <a data-call class="num" data-num></a>. תמיכה: <a data-hot class="num" data-num></a>.</p>
+    </div>
+  </section>
+</div>
+
+<!-- privacy -->
+<div data-view="privacy" hidden>
+  <section>
+    <div class="wrap doc">
+      <h1>מדיניות פרטיות</h1>
+      <p class="lead">מה האתר הזה אוסף, מה לא, ולמי פונים. עודכן ב־28.12.2026.</p>
+
+      <h2>מי מפעיל את האתר</h2>
+      <p>GT Marketing, קופות רושמות ומסופי אשראי לעסקים. טלפון ווואטסאפ: <a data-call class="num" data-num></a>. תמיכה: <a data-hot class="num" data-num></a>.</p>
+
+      <h2>טופס הצעת המחיר</h2>
+      <p>לא חובה לפי חוק למסור פרטים, והמסירה תלויה ברצונכם. הפרטים שממלאים (שם, טלפון, סוג העסק, שם העסק, עיר, הציוד שצריך והערות) לא נשלחים לשרת של האתר ולא נשמרים בו.</p>
+      <p>בלחיצה על השליחה נפתחת הודעת וואטסאפ עם הפרטים, והם מגיעים אל GT Marketing רק אם תשלחו אותה. אפשר גם להעתיק את הטקסט ולשלוח בדרך אחרת. אנחנו משתמשים בפרטים כדי לחזור אליכם עם הצעה. בלי טלפון או וואטסאפ לא נוכל לחזור אליכם.</p>
+      <p>ההודעה עוברת דרך וואטסאפ, שירות של חברת Meta, לפי מדיניות הפרטיות שלה.</p>
+
+      <h2>מה נשמר בדפדפן שלכם</h2>
+      <p data-ads="off">האתר לא שומר עוגיות (cookies).</p>
+      <p>ההדגמה, התרגול ומסכי המלצר והמטבח שומרים בדפדפן שלכם את מה שמקלידים בהם, כדי שיעבדו. אם פתחתם קופה עם המוצרים שלכם, שם העסק והמוצרים נשארים בדפדפן ולא נשלחים אלינו. כדי למחוק אותם מנקים את נתוני האתר בהגדרות הדפדפן. אל תקלידו בהדגמה פרטים של לקוחות אמיתיים.</p>
+
+      <h2>מצלמה ומיקרופון בהדגמה</h2>
+      <p>ההדגמה מבקשת גישה למצלמה רק כשלוחצים על סריקת ברקוד, והתמונה נקראת במכשיר שלכם ולא נשלחת אלינו. בלחיצה על המיקרופון זיהוי הדיבור נעשה על ידי הדפדפן, ויש דפדפנים ששולחים את הקול לשרתים של היצרן שלהם.</p>
+
+      <h2>מידע טכני</h2>
+      <p>האתר מאוחסן בשירות Railway, בשרת בהולנד. ביומן הטכני של השרת נרשמים לכל פנייה כתובת ה־IP, סוג הדפדפן, העמוד שביקשתם והשעה. היומן נמחק אחרי התקופה שספק האחסון קובע.</p>
+      <p>הגופן של האתר נטען מ־Google Fonts, ולכן Google מקבלת את כתובת ה־IP ואת פרטי הדפדפן.</p>
+
+      <h2>פרסום ב־Google</h2>
+      <p data-ads="off">כרגע אין באתר תג פרסום או מדידה. אם נוסיף תג של Google Ads, הוא ישמור עוגיות וידווח ל־Google על לחיצות על וואטסאפ ועל חיוג.</p>
+      <p data-ads="on" hidden>באתר פועל תג של Google Ads. הוא שומר עוגיות בדפדפן ומדווח ל־Google על לחיצה על וואטסאפ או על חיוג, כדי שנדע אילו מודעות עובדות. אפשר לחסום עוגיות בהגדרות הדפדפן.</p>
+
+      <h2>הזכויות שלכם</h2>
+      <p>לפי חוק הגנת הפרטיות אפשר לבקש לעיין במידע ששמור עליכם ולבקש לתקן אותו. אפשר גם לבקש שנמחק אותו. פונים אלינו בוואטסאפ או בטלפון <a data-call class="num" data-num></a>.</p>
     </div>
   </section>
 </div>
@@ -509,12 +600,13 @@ body.staged{overflow:hidden}
     <p>דברו איתנו, ונגיד בכנות מה צריך ומה לא.</p>
     <div class="row"><a class="btn wa" data-wa target="_blank" rel="noopener">וואטסאפ ל־GT Marketing</a><a class="btn ghost" data-call>חיוג <span class="num" data-num></span></a></div>
     <p>לתמיכה: <a data-hot class="num" style="color:#fff"></a></p>
+    <p class="legal"><a href="#accessibility">הצהרת נגישות</a><a href="#privacy">מדיניות פרטיות</a></p>
     <small>© GT Marketing. התוכנה GT קופה עדיין לא רשומה ברשות המסים, והקבלות שלה הן לניסיון בלבד. הנתונים בהדגמה ובמסכים של GT קופה מומצאים.</small>
   </div>
   <picture><source media="(max-width:760px)" srcset="pics/night-tall.webp"><img src="pics/night-wide.webp" alt="" loading="lazy"></picture>
 </footer>
 
-<div class="dock">
+<div class="dock" role="region" aria-label="יצירת קשר מהירה">
   <a class="btn ghost" data-call>חיוג</a>
   <a class="btn wa" data-wa target="_blank" rel="noopener">וואטסאפ</a>
   <a class="btn" href="#quote">הצעת מחיר</a>
@@ -597,10 +689,17 @@ $("find").addEventListener("input",function(){
 /* videos */
 var op=$("opening"),tall=matchMedia("(max-width:700px)").matches?"tall":"wide";
 op.poster="videos/open-"+tall+".jpg";op.src="videos/open-"+tall+".mp4";
-[["rest","מסעדה"],["bar","בר"],["cafe","בית קפה"],["fashion","בגדים"],["grocery","מכולת"],["beauty","מספרה"],["service","מוסך"],["shop","חנות"]].forEach(function(k){
+[["rest","מסעדה","כותבים הזמנה במשפט אחד, המטבח רואה אותה, הטיפים מתחלקים בין העובדים, ובסוף רואים כמה נשאר."],
+["bar","בר","כותבים \"שני נגרוני ובירה\", לכל שולחן חשבון משלו, רואים כמה אלכוהול חסר וכמה נשאר."],
+["cafe","בית קפה","כותבים מה הזמינו, כרטיסייה לפי מספר טלפון, הזמנה שהגיעה מהטלפון, וכמה נשאר."],
+["fashion","בגדים","כל מידה וכל צבע, עמלה לכל מוכר, הזמנה מהטלפון, וכמה נשאר."],
+["grocery","מכולת","כותבים את הקנייה והיא בחשבון, מה להזמין מכל ספק, השכר מחושב לבד, וכמה נשאר."],
+["beauty","מספרה","יומן לכל עובד, כרטיסיית טיפולים, הטיפים מתחלקים לבד, וכמה נשאר."],
+["service","מוסך","כרטיס לכל רכב, הצעת מחיר שהלקוח מאשר, עבודה וחלקים באותו חשבון, וכמה נשאר."],
+["shop","חנות","לוחצים על מוצר והוא בחשבון, מה להזמין מכל ספק, הזמנה מהטלפון, וכמה נשאר."]].forEach(function(k){
   var f=el("figure"),v=el("video");
   v.src="videos/"+k[0]+".mp4";v.poster="videos/"+k[0]+".jpg";v.controls=true;v.preload="none";v.setAttribute("playsinline","");v.setAttribute("aria-label","סרטון: "+k[1]);
-  f.appendChild(v);f.appendChild(el("figcaption",null,k[1]));$("wall").appendChild(f);
+  f.appendChild(v);var c=el("figcaption",null,k[1]);f.appendChild(c);var d=el("details"),m=el("summary",null,"מה רואים בסרטון");d.className="vdesc";d.appendChild(m);d.appendChild(el("p",null,k[2]));c.appendChild(d);$("wall").appendChild(f);
 });
 document.addEventListener("play",function(e){all("video").forEach(function(v){if(v!==e.target)v.pause()})},true);
 
@@ -697,11 +796,13 @@ function openStage(src,title,from){
   closeStage(true);clearDemo();opener=from||null;
   frame=document.createElement("iframe");frame.title=title;frame.src=src;
   $("stage-t").textContent=title;$("stage").appendChild(frame);$("stage").hidden=false;
-  document.body.classList.add("staged");$("stage-x").focus();
+  document.body.classList.add("staged");behind(true);$("stage-x").focus();
+  frame.addEventListener("load",function(){try{var d=this.contentDocument;d.addEventListener("keydown",function(e){if(e.key!=="Escape"||e.defaultPrevented)return;if(![].some.call(d.querySelectorAll("[role=dialog]"),function(x){return x.getClientRects().length}))closeStage()})}catch(x){}});
 }
+function behind(on){all("#skip,header,main,footer,.dock").forEach(function(x){x.inert=on})}
 function closeStage(quiet){
   if(!frame)return;
-  frame.remove();frame=null;$("stage").hidden=true;document.body.classList.remove("staged");clearDemo();
+  frame.remove();frame=null;$("stage").hidden=true;document.body.classList.remove("staged");behind(false);clearDemo();
   if(!quiet&&opener)opener.focus({preventScroll:true});
 }
 $("stage-x").onclick=function(){closeStage()};
@@ -710,7 +811,10 @@ addEventListener("keydown",function(e){if(e.key==="Escape"&&frame)closeStage()})
 all("[data-open]").forEach(function(b){b.onclick=function(){openStage(b.getAttribute("data-open"),b.getAttribute("data-title"),b)}});
 
 /* views */
-var VIEWS=["home","app","demo","training","videos","quote"];
+var VIEWS=["home","app","demo","training","videos","quote","accessibility","privacy"];
+var TITLES={app:"GT קופה",demo:"הדגמה",training:"הדרכה",videos:"סרטונים",quote:"הצעת מחיר",accessibility:"הצהרת נגישות",privacy:"מדיניות פרטיות"},HOME=document.title,shown=false;
+function heading(){return document.querySelector("[data-view]:not([hidden]) h1")}
+$("skip").onclick=function(e){e.preventDefault();var h=heading();h.tabIndex=-1;h.focus()};
 function show(){
   var v=location.hash.slice(1);if(VIEWS.indexOf(v)<0)v="home";
   closeStage(true);
@@ -718,6 +822,9 @@ function show(){
   all("nav a").forEach(function(a){if(a.getAttribute("href")==="#"+v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   all("video").forEach(function(x){x.pause()});
   scrollTo({top:0,behavior:"auto"});
+  document.title=TITLES[v]?TITLES[v]+" | GT Marketing":HOME;
+  if(shown){var h=heading();if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}
+  shown=true;
 }
 addEventListener("hashchange",show);
 show();

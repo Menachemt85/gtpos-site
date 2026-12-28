@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name="robots" content="noindex"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta name="robots" content="noindex"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>GT מלצר ומטבח (הדגמה)</title>
 <meta name="claude:search" content="הדגמה של אפליקציית המלצר ומסך המטבח של GT קופה: מפת שולחנות, הזמנת מנות עם תוספות ושליחה למטבח, הזמנה של לקוח שסרק קוד בשולחן, ואתר הזמנות לאיסוף ולמשלוח. נתונים מומצאים.">
 <style>:root{color-scheme:light}#sw button{color:inherit}#sw button[aria-pressed=true]{color:#fff}html.dark #sw{background:#3a3115!important;color:#f3dfa6!important}</style>
@@ -801,4 +801,13 @@ function demoRole(r){DROLE=r==="guest"||r==="site"?"waiter":r;document.documentE
 boot();
 </script>
 
+<script>
+(function(){function fix(){
+ [].forEach.call(document.querySelectorAll("[role=dialog]"),function(d){if(d.getAttribute("aria-label")||d.getAttribute("aria-labelledby"))return;var h=d.querySelector("h1,h2,h3,b"),t=h?h.textContent.trim():"";d.setAttribute("aria-label",t?t.slice(0,80):"חלון")});
+ [[".sdstrip","פס ההדגמה"],["#sw","מעבר בין המסכים"]].forEach(function(r){var e=document.querySelector(r[0]);if(e&&!e.getAttribute("role")){e.setAttribute("role","region");e.setAttribute("aria-label",r[1])}});
+ if(![].some.call(document.querySelectorAll("h1"),function(e){return e.getClientRects().length})){var b=document.createElement("div"),h=document.createElement("h1");b.setAttribute("role","region");b.setAttribute("aria-label","כותרת המסך");h.textContent=document.title;h.style.cssText="position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap";b.appendChild(h);document.body.insertBefore(b,document.body.firstChild)}
+}
+fix();new MutationObserver(fix).observe(document.body,{childList:true,subtree:true})})();
+</script>
+<style>button.gen:not(#_):not(#__){color:#2b1400!important}</style>
 </body></html>

@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name="robots" content="noindex"><script src="contact.js"></script>
+<!doctype html><html lang="he" dir="rtl"><head><meta charset=utf8><meta name="robots" content="noindex"><script src="contact.js"></script>
 <style>
 html.gt-part .lp>section,html.gt-part .lp>footer,html.gt-part #lp-bar{display:none}
 html.gt-own .lp>#lp-own{display:grid;min-height:100vh;align-content:start}
@@ -1454,4 +1454,13 @@ sdLeave=function(){trSet(SDKEY,null);if(window.parent!==window){parent.postMessa
 (function(){var p={"#own":["gt-own","lp-own"],"#package":["gt-package","lp-build"]}[location.hash];
   if(p&&document.getElementById(p[1]))document.documentElement.classList.add("gt-part",p[0])})();
 </script>
+<script>
+(function(){function fix(){
+ [].forEach.call(document.querySelectorAll("[role=dialog]"),function(d){if(d.getAttribute("aria-label")||d.getAttribute("aria-labelledby"))return;var h=d.querySelector("h1,h2,h3,b"),t=h?h.textContent.trim():"";d.setAttribute("aria-label",t?t.slice(0,80):"חלון")});
+ [[".sdstrip","פס ההדגמה"],["#sw","מעבר בין המסכים"]].forEach(function(r){var e=document.querySelector(r[0]);if(e&&!e.getAttribute("role")){e.setAttribute("role","region");e.setAttribute("aria-label",r[1])}});
+ if(![].some.call(document.querySelectorAll("h1"),function(e){return e.getClientRects().length})){var b=document.createElement("div"),h=document.createElement("h1");b.setAttribute("role","region");b.setAttribute("aria-label","כותרת המסך");h.textContent=document.title;h.style.cssText="position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap";b.appendChild(h);document.body.insertBefore(b,document.body.firstChild)}
+}
+fix();new MutationObserver(fix).observe(document.body,{childList:true,subtree:true})})();
+</script>
+<style>button.gen:not(#_):not(#__){color:#2b1400!important}</style>
 </body></html>
