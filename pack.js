@@ -1,0 +1,8 @@
+var PKK={rest:"מסעדה",bar:"בר או מועדון",cafe:"בית קפה",fashion:"חנות בגדים",grocery:"מכולת או סופר",beauty:"מספרה או קוסמטיקה",service:"מוסך או שירות",shop:"חנות מתנות"},PKN={c:["עמדת קופה","",""],t:["טאבלט או מחשב","tab","אם אין לכם"],p:["מדפסת קבלות","pr",""],m:["מגירת כסף","drawer",""],a:["מסוף אשראי","term","אם אין לכם"],s:["מסך למטבח","tab","במקום בונים"],k:["מדפסת למטבח","pr",""],b:["סורק ברקוד","scan",""],l:["מסך ללקוח","disp",""],w:["משקל","scale",""]},PKX={R:["שולחנות ומטבח","rest"],S:["אתר הזמנות","site"]},PKS={rest:"c1t1p1m1a1s1R",bar:"c1t1p1m1a1R",cafe:"c1t1p1m1a1",fashion:"c1t1p1m1a1b1",grocery:"c1t1p1m1a1b1w1",beauty:"c1t1p1a1",service:"c1t1p1a1",shop:"c1t1p1m1a1b1"},PKO={rest:"ctpmaskl",bar:"ctpmaskl",cafe:"ctpmaskl",fashion:"ctpmabl",grocery:"ctpmabwl",beauty:"ctpma",service:"ctpma",shop:"ctpmabl"};function pkCode(t){return"GT1."+t.k+"."+Object.keys(PKN).map(function(n){return t.n[n]?n+Math.min(99,t.n[n]):""}).join("")+Object.keys(PKX).filter(function(n){return t.x[n]}).join("")}function pkFrom(t,n){var e={k:PKK[t]?t:"cafe",n:{},x:{},name:"",contact:"",phone:"",via:""};return String(n||"").replace(/([a-z])(\d{1,2})|([A-Z])/g,function(i,r,a,o){return r&&PKN[r]&&+a&&(e.n[r]=+a),o&&PKX[o]&&(e.x[o]=1),""}),e}function pkList(t){return Object.keys(PKN).filter(function(n){return t.n[n]}).map(function(n){return t.n[n]+" × "+PKN[n][0]}).concat(Object.keys(PKX).filter(function(n){return t.x[n]}).map(function(n){return PKX[n][0]}))}function pkText(t){return`היי, הרכבתי חבילה בדף של GT קופה:
+עסק: `+(t.name?t.name+", ":"")+PKK[t.k]+`
+`+pkList(t).map(function(n){return"• "+n}).join(`
+`)+(t.phone?`
+טלפון: `+t.phone:"")+pkVia(t.via)+`
+אשמח להצעת מחיר.
+(`+pkCode(t)+")"}function pkVia(t){return t?`
+הגעתי דרך: `+t:""}
