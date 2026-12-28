@@ -254,7 +254,9 @@ footer .legal{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:22px}footer .l
 .ns .trk{inset-inline-start:1px;top:14px;bottom:-4px;width:18px}
 .anim.wait>li{transform:translateY(36px) scale(.84)}
 .anim.run>li{animation:pop .75s cubic-bezier(.2,1.6,.35,1) both;animation-delay:calc(var(--k,0)*.14s)}
-.flow.wait i,.setup.wait svg{transform:scale(.3) rotate(-60deg)}
+.flow.wait i,.setup.wait svg,.day.wait svg{transform:scale(.3) rotate(-60deg)}
+.day.run svg{animation:spin .7s cubic-bezier(.2,1.6,.35,1) both;animation-delay:calc(var(--k)*.14s + .1s)}
+.day.run.live svg{animation:spin .7s cubic-bezier(.2,1.6,.35,1) both calc(var(--k)*.14s + .1s),tick 2.7s ease-in-out infinite calc(var(--k)*.45s + 1.1s)}
 .flow.run i{animation:spin .8s cubic-bezier(.2,1.6,.35,1) both;animation-delay:calc(var(--k)*.14s + .1s)}
 .flow.run.live i{animation:spin .8s cubic-bezier(.2,1.6,.35,1) both calc(var(--k)*.14s + .1s),beat 4.8s ease-in-out infinite calc(var(--k)*1.2s + 1.2s)}
 .flow.run.live i::after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid var(--glow);opacity:0;animation:ring 4.8s ease-out infinite calc(var(--k)*1.2s + 1.2s)}
@@ -275,6 +277,7 @@ footer .legal{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:22px}footer .l
 }
 .nomo .anim *,.nomo .anim *::after{animation:none!important}
 .nomo .anim>li{animation:none!important;transform:none!important}
+.nomo .day svg{animation:none!important}
 .nomo .trk,.nomo .rip{display:none}
 @keyframes zoom{from{transform:scale(.3)}to{transform:none}}
 @keyframes pop{from{transform:translateY(36px) scale(.84)}to{transform:none}}
@@ -287,10 +290,16 @@ footer .legal{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:22px}footer .l
 @keyframes hop{0%,22%,100%{transform:none}10%{transform:translateY(-10px) scale(1.22)}}
 @keyframes glow{0%,30%,100%{opacity:0}10%{opacity:1}}
 @keyframes bump{40%{transform:scale(1.18)}}
+@keyframes tick{0%,22%,100%{transform:none}10%{transform:scale(1.45)}}
 .pay{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0 0;padding:0;list-style:none}
 .pay li{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;border:1px solid var(--line);border-radius:14px;padding:14px 6px;font-size:14px;font-weight:700;line-height:1.25;background:#fff}
 .pay svg{width:28px;height:28px;fill:none;stroke:var(--acc);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 @media(min-width:1000px){.pay{grid-template-columns:repeat(9,minmax(0,1fr))}}
+.day-h{margin:16px 0 0;font-size:15px}
+.day{display:grid;gap:6px;margin:8px 0 0;padding:0;list-style:none}
+.day li{display:flex;align-items:flex-start;gap:8px;line-height:1.45}
+.day svg{flex:none;width:20px;height:20px;margin-top:2px;fill:none;stroke:var(--acc);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+@media(min-width:860px){.day{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
 footer picture img{width:100%;height:auto;max-height:340px;object-fit:cover;object-position:left bottom}
 
 #stage{position:fixed;inset:0;z-index:50;background:#fff;display:flex;flex-direction:column}
@@ -372,8 +381,9 @@ body.staged{overflow:hidden}
       <div class="chips" id="biz" role="group" aria-label="סוג העסק"></div>
       <div class="advice" aria-live="polite">
         <h3 id="biz-h"></h3>
-        <p id="biz-p"></p>
         <ul class="setup" id="biz-s" aria-label="מה כולל הפתרון"></ul>
+        <h4 class="day-h" id="biz-dh">מה משתנה ביום העבודה</h4>
+        <ul class="day" id="biz-b" aria-labelledby="biz-dh"></ul>
         <div class="row"><a class="btn" href="#quote" id="biz-q">להצעת מחיר לעסק כזה</a><button class="btn ghost" type="button" id="biz-d">לנסות את GT קופה</button></div>
       </div>
     </div>
@@ -912,17 +922,18 @@ if(hot&&hot.ready)hot.ready(bootForm);else bootForm(hot&&hot.data);
 all("[data-need]").forEach(function(a){a.addEventListener("click",function(){$("f-need").value=a.getAttribute("data-need");link()})});
 
 /* which setup suits which business */
-var BIZ=[["חנות / קמעונאות","קופה רושמת ומסוף אשראי על הדלפק","עמדת מכירה מלאה: קופה מותקנת ומוכנה, מסוף אשראי צמוד והדרכה לצוות. מתאים מחנות שכונתית ועד רשת.","store","קופה ומסוף אשראי","shop"],
-["מסעדה / בית קפה","קופה בעמדה ומסוף נייד לשולחנות","הקופה מנהלת את ההזמנות בעמדה, והמסוף הנייד סולק ליד הלקוח, בלי תור ובלי לרוץ עם כרטיסים.","rest","קופה ומסוף אשראי","rest"],
-["מספרה / קליניקה","קופה קומפקטית עם הדרכה מלאה","פתרון פשוט לתפעול לעסק שירות: קופה מותקנת, הדרכה בעברית ואדם שעונה לטלפון.","beauty","קופה רושמת לעסק חדש","beauty"],
-["עסק בשטח / משלוחים","מסוף אשראי נייד, וסולקים אצל הלקוח","לא צריך דלפק כדי לקבל תשלום. מסוף נייד כולל התקנה והדרכה, לעבודה בשטח, במשלוחים ובדוכנים.","field","מסוף אשראי נייד",""],
-["רשת / כמה סניפים","ציוד אחיד לכל הסניפים","אותה קופה ואותו תפעול בכל סניף, עם התקנות מתוזמנות והדרכת צוותים.","chain","עוד לא בטוח, צריך ייעוץ",""]];
+var BIZ=[["חנות / קמעונאות","קופה רושמת ומסוף אשראי על הדלפק",["המכירה והגבייה נעשות באותה עמדה","כרטיס אשראי נגבה ליד הקופה","הצוות מתחיל לעבוד אחרי הדרכה בעברית"],"store","קופה ומסוף אשראי","shop"],
+["מסעדה / בית קפה","קופה בעמדה ומסוף נייד לשולחנות",["ההזמנות מנוהלות בקופה שבעמדה","הלקוח משלם ליד השולחן, בלי לרוץ עם כרטיסים","הצוות לומד בעברית לעבוד עם שניהם"],"rest","קופה ומסוף אשראי","rest"],
+["מספרה / קליניקה","קופה קומפקטית עם הדרכה מלאה",["עמדה קטנה ופשוטה לתפעול","מי שבדלפק עובד אחרי הדרכה בעברית","שאלה באמצע העבודה? אדם אמיתי בטלפון"],"beauty","קופה רושמת לעסק חדש","beauty"],
+["עסק בשטח / משלוחים","מסוף אשראי נייד, וסולקים אצל הלקוח",["גובים בכרטיס אצל הלקוח, בלי צורך בדלפק","המסוף מותקן ומוכן לפני שיוצאים לדרך","עובדים איתו בשטח, במשלוחים ובדוכן"],"field","מסוף אשראי נייד",""],
+["רשת / כמה סניפים","ציוד אחיד לכל הסניפים",["מי שעובר בין סניפים פוגש את אותה קופה","ההתקנה מתוזמנת סביב שעות העבודה","הצוותים בכל הסניפים עובדים באותה צורה"],"chain","עוד לא בטוח, צריך ייעוץ",""]];
 var ICONS={reg:'<rect x="3" y="4" width="18" height="11" rx="2"/><path d="M8 20h8M12 15v5"/>',term:'<rect x="7" y="2.500" width="10" height="19" rx="2.500"/><path d="M10 6.500h4M10 13h.010M14 13h.010M10 17h.010M14 17h.010"/>',team:'<circle cx="9" cy="8" r="3.200"/><path d="M3 20c.6-3.600 3-5.500 6-5.500s5.400 1.900 6 5.500M16 5.500a3.200 3.200 0 0 1 0 6M17.500 14.800c2 .7 3.200 2.500 3.500 5.200"/>',call:'<path d="M5 3h4l2 5-2.500 1.500a12 12 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/>',tool:'<path d="M15 4a5 5 0 0 0-5.600 6.600L3.500 16.500a2.100 2.100 0 0 0 3 3l5.900-5.900A5 5 0 0 0 19.500 8l-3 3-3.500-.5-.5-3.500 3-3z"/>',shops:'<path d="M3 21V10l4-4 4 4v11M13 21V10l4-4 4 4v11M2 21h20"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'};
 var SETUP=[[["reg","קופה על הדלפק"],["term","מסוף אשראי צמוד"],["team","הדרכה לצוות"]],[["reg","קופה בעמדה"],["term","מסוף נייד לשולחנות"],["team","הדרכה בעברית"]],[["reg","קופה קומפקטית"],["team","הדרכה בעברית"],["call","מענה בטלפון"]],[["term","מסוף אשראי נייד"],["tool","התקנה"],["team","הדרכה"]],[["shops","אותה קופה בכל סניף"],["cal","התקנות מתוזמנות"],["team","הדרכת צוותים"]]];
 var picked=0;
 function biz(i){
   picked=i;var b=BIZ[i];
-  $("biz-h").textContent=b[1];$("biz-p").textContent=b[2];$("biz-d").hidden=!b[5];
+  $("biz-h").textContent=b[1];$("biz-d").hidden=!b[5];
+  $("biz-b").innerHTML=b[2].map(function(t,n){return '<li style="--k:'+n+'"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><span>'+t+"</span></li>"}).join("");
   $("biz-s").innerHTML=SETUP[i].map(function(x,n){return '<li style="--k:'+n+'"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+ICONS[x[0]]+"</svg>"+x[1]+"</li>"}).join("");
   all("#biz button").forEach(function(x,j){x.setAttribute("aria-pressed",String(i===j))});
 }
@@ -945,7 +956,7 @@ all("[data-fact]").forEach(function(li){var v=String(FACTS[li.getAttribute("data
 /* movement on the home page: starts when a diagram is on screen, can be stopped, and is skipped for reduced motion */
 (function(){
   if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
-  var nums=document.querySelector(".nums"),flow=document.querySelector(".flow"),ns=document.querySelector(".ns"),setup=$("biz-s"),pay=document.querySelector(".pay"),stopped=false,buttons=[];
+  var nums=document.querySelector(".nums"),flow=document.querySelector(".flow"),ns=document.querySelector(".ns"),setup=$("biz-s"),day=$("biz-b"),pay=document.querySelector(".pay"),stopped=false,buttons=[];
   [flow,ns].forEach(function(list){[].forEach.call(list.children,function(li,i){
     li.style.setProperty("--k",i);
     if(i<list.children.length-1){var t=el("em");t.className="trk";t.setAttribute("aria-hidden","true");li.appendChild(t)}
@@ -972,11 +983,12 @@ all("[data-fact]").forEach(function(li){var v=String(FACTS[li.getAttribute("data
     setTimeout(function(){counters.forEach(function(c){c.node.textContent=c.text})},2600);
   }
   var io=new IntersectionObserver(function(list){list.forEach(function(e){
-    var box=e.target,seen=box.classList.contains("run");
-    if(e.isIntersecting&&!stopped){
-      if(!seen){box.classList.remove("wait");box.classList.add("run");if(box===nums)count()}
-      box.classList.add("live");
-    }else{box.classList.remove("live");if(!seen&&!stopped)box.classList.add("wait")}
+    var box=e.target,seen=box.classList.contains("run"),group=box===setup?[box,day]:[box];
+    group.forEach(function(x){
+      if(e.isIntersecting&&!stopped){if(!seen){x.classList.remove("wait");x.classList.add("run")}x.classList.add("live")}
+      else{x.classList.remove("live");if(!seen&&!stopped)x.classList.add("wait")}
+    });
+    if(box===nums&&!seen&&e.isIntersecting&&!stopped)count();
   })},{threshold:.15});
   [nums,setup,flow,ns,pay].forEach(function(box){box.classList.add("anim");io.observe(box)});
   var PAUSE='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg>',PLAY='<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg>';
@@ -986,7 +998,7 @@ all("[data-fact]").forEach(function(li){var v=String(FACTS[li.getAttribute("data
     box.closest("section").querySelector("h2").insertAdjacentElement("afterend",b);
     b.onclick=function(){
       stopped=!stopped;document.documentElement.classList.toggle("nomo",stopped);
-      if(stopped){[nums,setup,flow,ns,pay].forEach(function(x){x.classList.remove("wait")});counters.forEach(function(c){c.node.textContent=c.text})}
+      if(stopped){[nums,setup,day,flow,ns,pay].forEach(function(x){x.classList.remove("wait")});counters.forEach(function(c){c.node.textContent=c.text})}
       else [nums,setup,flow,ns,pay].forEach(function(x){io.unobserve(x);io.observe(x)});
       buttons.forEach(label);
     };
