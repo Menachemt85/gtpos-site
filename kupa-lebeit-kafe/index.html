@@ -4,18 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>קופה לבית קפה: קופה רושמת ומסוף אשראי | GT Marketing</title>
-<meta name="description" content="קופה לבית קפה עם מסוף אשראי, מותקנת אצלכם עם הדרכה בעברית לצוות. התקנה חינם, שירות בכל הארץ ותמיכה בטלפון.">
-<link rel="icon" href="../logo.webp" type="image/webp">
+<meta name="description" content="קופה רושמת ממוחשבת לבית קפה, עם מסוף אשראי צמוד או נייד. התקנה חינם, הדרכה בעברית לצוות ותמיכה בטלפון, בכל הארץ.">
+<link rel="icon" href="../icon.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../icon.png">
 <link rel="canonical" href="https://kikopos.up.railway.app/kupa-lebeit-kafe/">
 <meta property="og:url" content="https://kikopos.up.railway.app/kupa-lebeit-kafe/">
 <meta property="og:image" content="https://kikopos.up.railway.app/pics/eq-new.webp">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="he_IL">
 <meta property="og:title" content="קופה לבית קפה: קופה רושמת ומסוף אשראי | GT Marketing">
-<meta property="og:description" content="קופה לבית קפה עם מסוף אשראי, מותקנת אצלכם עם הדרכה בעברית לצוות. התקנה חינם, שירות בכל הארץ ותמיכה בטלפון.">
+<meta property="og:description" content="קופה רושמת ממוחשבת לבית קפה, עם מסוף אשראי צמוד או נייד. התקנה חינם, הדרכה בעברית לצוות ותמיכה בטלפון, בכל הארץ.">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "GT Marketing", "item": "https://kikopos.up.railway.app/"}, {"@type": "ListItem", "position": 2, "name": "קופה לבית קפה", "item": "https://kikopos.up.railway.app/kupa-lebeit-kafe/"}]}</script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&display=swap">
+<link rel="preload" href="../fonts/heebo-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/heebo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* fonts */
+@font-face{font-family:Heebo;src:url(../fonts/heebo-hebrew.woff2) format("woff2");font-weight:100 900;font-display:optional;unicode-range:U+20,U+2D,U+A0,U+307-308,U+5B0-5BC,U+5BE-5BF,U+5C1-5C2,U+5C7,U+5D0-5EA,U+5F0-5F4,U+200C-200F,U+20AA,U+FB1D-FB4F}
+@font-face{font-family:Heebo;src:url(../fonts/heebo-latin.woff2) format("woff2");font-weight:100 900;font-display:optional;unicode-range:U+21-2C,U+2E-7E,U+A9,U+AB,U+B0,U+B7,U+BB,U+D7,U+2010-2015,U+2018-201E,U+2022,U+2026,U+2212}
+/* end fonts */
 /* white shop counter, one purple light, night-violet bands for the hardware; tabs on top, call bar under the thumb */
 :root{--bg:#fff;--tint:#f5f1fc;--ink:#1b0f33;--mut:#625779;--acc:#6d28d9;--acc-soft:#ede4fc;--glow:#b45cff;--wa:#0b7a40;--line:#e6dff3;--on:#fff;
   --font:Heebo,"Assistant",system-ui,Arial,sans-serif;color-scheme:light}
@@ -94,7 +100,7 @@ nav a[aria-current=page]{background:var(--ink);color:#fff}
 
 .cards{display:grid;gap:18px;margin-top:22px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
 .card{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
-.card img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.card img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
 .card div{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
 .card p{color:var(--mut)}
 .card ul{margin:0;padding:0 18px 0 0;font-size:16px}
@@ -107,7 +113,7 @@ nav a[aria-current=page]{background:var(--ink);color:#fff}
 
 .gear{display:grid;gap:16px;margin-top:22px;grid-template-columns:repeat(2,minmax(0,1fr))}
 .gear figure{margin:0;background:#fff;border-radius:18px;overflow:hidden;color:var(--ink);border:1px solid var(--line)}
-.gear img{width:100%;aspect-ratio:1;object-fit:contain}
+.gear img{width:100%;height:auto;aspect-ratio:1;object-fit:contain}
 .gear figcaption{padding:12px 14px;font-size:15px;line-height:1.4}
 .gear figcaption b{display:block;font-size:17px}
 @media(min-width:760px){.gear{max-width:760px}}
@@ -316,6 +322,8 @@ body.staged{overflow:hidden}
 <style>
 .first h1{margin-bottom:0}
 .gear img{height:auto}
+.try>img{width:100%;max-width:260px;height:auto;justify-self:center;border:8px solid var(--ink);border-radius:30px}
+@media(min-width:860px){.try{grid-template-columns:1fr 1.6fr}}
 </style>
 </head>
 <body>
@@ -323,7 +331,7 @@ body.staged{overflow:hidden}
 <header>
   <div class="wrap head">
     <div class="bar">
-      <a class="brand" href="../"><img src="../logo.webp" alt="GT Marketing" width="65" height="42">קופות רושמות<br>ומסופי אשראי</a>
+      <a class="brand" href="../"><img src="../pics/logo-s.webp" alt="GT Marketing" width="65" height="42">קופות רושמות<br>ומסופי אשראי</a>
       <a class="cust" href="../#service">כבר לקוח?</a>
       <div class="tools">
         <a class="btn ghost" href="tel:+972524015940">חיוג <span class="num">052-401-5940</span></a>
@@ -335,6 +343,8 @@ body.staged{overflow:hidden}
       <a href="../kupa-lebeit-kafe/" aria-current="page">בית קפה</a>
       <a href="../kupa-lemisada/">מסעדה</a>
       <a href="../masof-ashrai-nayad/">מסוף נייד</a>
+      <a href="../kupa-lemispara/">מספרה</a>
+      <a href="../kupa-lemakolet/">מכולת</a>
     </nav>
   </div>
 </header>
@@ -344,18 +354,25 @@ body.staged{overflow:hidden}
     <div class="wrap first">
       <div>
         <h1>קופה לבית קפה</h1>
-        <p class="lead">בבית קפה הרבה קורה בדלפק: הזמנה, תשלום, ומיד הלקוח הבא. אנחנו מביאים קופה רושמת ומסוף אשראי, מתקינים אותם אצלכם ומדריכים את הצוות בעברית.</p>
+        <p class="lead">בבית קפה הרבה קורה בדלפק: הזמנה, תשלום, ומיד הלקוח הבא. אנחנו מביאים קופה רושמת ממוחשבת ומסוף אשראי, מתקינים אותם אצלכם ומדריכים את הצוות בעברית.</p>
         <div class="row"><a class="btn" href="#quote-form">להצעת מחיר לבית קפה</a><a class="btn ghost" href="https://wa.me/972524015940?text=%D7%94%D7%99%D7%99%20GT%20Marketing%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%A6%D7%A2%D7%AA%20%D7%9E%D7%97%D7%99%D7%A8%20%D7%9C%D7%A7%D7%95%D7%A4%D7%94%20%D7%9C%D7%91%D7%99%D7%AA%20%D7%A7%D7%A4%D7%94." target="_blank" rel="noopener">לשאול בוואטסאפ</a></div>
         <ul class="pills"><li>התקנה חינם</li><li>הדרכה בעברית</li><li>תמיכה בטלפון</li></ul>
       </div>
-      <img src="../pics/eq-new.webp" alt="קופה עם מסך מגע על מגירת מזומנים בדלפק" width="800" height="600">
+      <img src="../pics/eq-new.webp" srcset="../pics/eq-new-640.webp 640w, ../pics/eq-new.webp 800w" sizes="(min-width:900px) 530px, 95vw" alt="קופה עם מסך מגע על מגירת מזומנים בדלפק" width="800" height="600" fetchpriority="high">
     </div>
   </section>
 
   <section>
     <div class="wrap">
       <h2>מה בית קפה צריך בדלפק</h2>
-      <div class="cards"><article class="card"><div><h3>קופה מוכנה לעבודה</h3><p>מגיעים אליכם, מציבים את הקופה על הדלפק ומחברים אותה.</p></div></article><article class="card"><div><h3>כרטיס ליד הקופה</h3><p>מסוף אשראי צמוד, כדי שהתשלום נגמר באותה עמדה.</p></div></article><article class="card"><div><h3>גבייה ליד השולחן</h3><p>יושבים גם בחוץ? אפשר להוסיף מסוף נייד ולגבות במקום.</p></div></article><article class="card"><div><h3>צוות שעבר הדרכה</h3><p>מדריכים אתכם ואת הצוות בעברית, ואחר כך יש עם מי לדבר בטלפון.</p></div></article></div>
+      <div class="cards"><article class="card"><div><h3>קופה מוכנה לעבודה</h3><p>מגיעים אליכם, מציבים את הקופה על הדלפק ומחברים אותה.</p></div></article><article class="card"><div><h3>כרטיס ליד הקופה</h3><p>מסוף אשראי צמוד, כדי שהתשלום נגמר באותה עמדה.</p></div></article><article class="card"><div><h3>גבייה ליד השולחן</h3><p>יושבים גם בחוץ? אפשר להוסיף מסוף נייד ולגבות במקום. <a href="../masof-ashrai-nayad/">על המסוף הנייד</a></p></div></article><article class="card"><div><h3>צוות שעבר הדרכה</h3><p>מדריכים אתכם ואת הצוות בעברית, ואחר כך יש עם מי לדבר בטלפון.</p></div></article></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>מה לבדוק לפני שבוחרים קופה לבית קפה</h2><p class="lead">ארבע שאלות ששווה לשאול כל ספק, גם אותנו.</p>
+      <div class="cards"><article class="card"><div><h3>התור של הבוקר</h3><p>כשמזמינים ומשלמים באותה עמדה, היא קובעת את קצב התור. חשבו מראש אם צריך עמדה שנייה או מסוף נוסף.</p></div></article><article class="card"><div><h3>הדרך למטבח</h3><p>אם מכינים אוכל מאחור, שאלו איך ההזמנה מגיעה לשם: מדפסת, מסך או פתק.</p></div></article><article class="card"><div><h3>לשבת או לקחת</h3><p>אם המחיר בישיבה שונה מהמחיר בלקיחה, ודאו שאפשר להגדיר את זה בקופה.</p></div></article><article class="card"><div><h3>מה כתוב בהצעה</h3><p>בקשו לראות מה משלמים פעם אחת, מה משלמים כל חודש, ולמי מתקשרים כשמשהו נתקע.</p></div></article></div>
     </div>
   </section>
 
@@ -388,7 +405,7 @@ body.staged{overflow:hidden}
       <form class="form" id="q" data-need="" data-from="דף קופה לבית קפה" onsubmit="return false">
         <label for="q-name">שם<input id="q-name" maxlength="60" autocomplete="name" placeholder="לדוגמה: דנה כהן"></label>
         <label for="q-phone">טלפון לחזרה<input id="q-phone" type="tel" dir="ltr" maxlength="20" autocomplete="tel" placeholder="05X-XXXXXXX"></label>
-        <label for="q-biz">סוג העסק<select id="q-biz"><option selected>בית קפה</option><option>מסעדה</option><option>חנות</option><option>מספרה או קליניקה</option><option>עסק בשטח או משלוחים</option><option>רשת או כמה סניפים</option><option>אחר</option></select></label>
+        <label for="q-biz">סוג העסק<select id="q-biz"><option selected>בית קפה</option><option>מסעדה</option><option>חנות</option><option>מכולת או קיוסק</option><option>מספרה או קליניקה</option><option>עסק בשטח או משלוחים</option><option>רשת או כמה סניפים</option><option>אחר</option></select></label>
         <div class="row"><a class="btn wa" id="q-send" data-base="https://wa.me/972524015940" href="https://wa.me/972524015940?text=%D7%94%D7%99%D7%99%20GT%20Marketing%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%A6%D7%A2%D7%AA%20%D7%9E%D7%97%D7%99%D7%A8%20%D7%9C%D7%A7%D7%95%D7%A4%D7%94%20%D7%9C%D7%91%D7%99%D7%AA%20%D7%A7%D7%A4%D7%94." target="_blank" rel="noopener">לשלוח את הבקשה בוואטסאפ</a></div>
       </form>
       <p class="fine" style="margin-top:12px">אפשר גם להתקשר: <a class="num" href="tel:+972524015940">052-401-5940</a>. <a href="../#privacy">מדיניות פרטיות</a></p>
@@ -398,7 +415,7 @@ body.staged{overflow:hidden}
   <section>
     <div class="wrap">
       <h2>עוד לפי סוג עסק</h2>
-      <ul class="more-links"><li><a href="../kupa-lemisada/">קופה למסעדה</a></li><li><a href="../masof-ashrai-nayad/">מסוף אשראי נייד</a></li><li><a href="../">לדף הבית</a></li></ul>
+      <ul class="more-links"><li><a href="../kupa-lemisada/">קופה למסעדה</a></li><li><a href="../masof-ashrai-nayad/">מסוף אשראי נייד</a></li><li><a href="../kupa-lemispara/">קופה למספרה</a></li><li><a href="../kupa-lemakolet/">קופה למכולת</a></li><li><a href="../">לדף הבית</a></li></ul>
     </div>
   </section>
 </main>

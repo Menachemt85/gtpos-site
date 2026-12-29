@@ -3,19 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GT Marketing | קופות רושמות ומסופי אשראי לעסקים</title>
-<meta name="description" content="קופות רושמות ומסופי אשראי לעסקים: התקנה בבית העסק, הדרכה בעברית ותמיכה בטלפון. אפשר לנסות את GT קופה בהדגמה ולקבל הצעת מחיר בוואטסאפ.">
-<link rel="icon" href="logo.webp" type="image/webp">
+<title>קופות רושמות ומסופי אשראי לעסקים, התקנה חינם | GT Marketing</title>
+<meta name="description" content="קופות רושמות ומסופי אשראי לעסקים קטנים וגדולים, בכל הארץ. התקנה חינם בבית העסק, הדרכה בעברית ותמיכה בטלפון. הצעת מחיר בוואטסאפ, בלי התחייבות.">
+<link rel="icon" href="icon.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="icon.png">
 <link rel="canonical" href="https://kikopos.up.railway.app/">
 <meta property="og:url" content="https://kikopos.up.railway.app/">
 <meta property="og:image" content="https://kikopos.up.railway.app/pics/hero-wide.webp">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="he_IL">
-<meta property="og:title" content="GT Marketing | קופות רושמות ומסופי אשראי לעסקים">
-<meta property="og:description" content="קופות רושמות ומסופי אשראי לעסקים: התקנה בבית העסק, הדרכה בעברית ותמיכה בטלפון. אפשר לנסות את GT קופה בהדגמה ולקבל הצעת מחיר בוואטסאפ.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&display=swap">
+<meta property="og:title" content="קופות רושמות ומסופי אשראי לעסקים, התקנה חינם | GT Marketing">
+<meta property="og:description" content="קופות רושמות ומסופי אשראי לעסקים קטנים וגדולים, בכל הארץ. התקנה חינם בבית העסק, הדרכה בעברית ותמיכה בטלפון. הצעת מחיר בוואטסאפ, בלי התחייבות.">
+<link rel="preload" href="fonts/heebo-hebrew.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/heebo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json" id="ld-business">{"@context": "https://schema.org", "@type": "Organization", "name": "GT Marketing", "url": "https://kikopos.up.railway.app/", "logo": "https://kikopos.up.railway.app/logo.webp", "image": "https://kikopos.up.railway.app/pics/hero-wide.webp", "description": "קופות רושמות ומסופי אשראי לעסקים: התקנה בבית העסק, הדרכה בעברית ותמיכה בטלפון.", "areaServed": "IL", "contactPoint": [{"@type": "ContactPoint", "contactType": "sales", "telephone": "+972524015940", "availableLanguage": "he"}, {"@type": "ContactPoint", "contactType": "customer support", "telephone": "1-700-705-326", "availableLanguage": "he"}]}</script>
+<script type="application/ld+json" id="ld-site">{"@context": "https://schema.org", "@type": "WebSite", "name": "GT Marketing", "alternateName": ["GT Marketing קופות רושמות", "kikopos.up.railway.app"], "url": "https://kikopos.up.railway.app/"}</script>
 <style>
+/* fonts */
+@font-face{font-family:Heebo;src:url(fonts/heebo-hebrew.woff2) format("woff2");font-weight:100 900;font-display:optional;unicode-range:U+20,U+2D,U+A0,U+307-308,U+5B0-5BC,U+5BE-5BF,U+5C1-5C2,U+5C7,U+5D0-5EA,U+5F0-5F4,U+200C-200F,U+20AA,U+FB1D-FB4F}
+@font-face{font-family:Heebo;src:url(fonts/heebo-latin.woff2) format("woff2");font-weight:100 900;font-display:optional;unicode-range:U+21-2C,U+2E-7E,U+A9,U+AB,U+B0,U+B7,U+BB,U+D7,U+2010-2015,U+2018-201E,U+2022,U+2026,U+2212}
+/* end fonts */
 /* white shop counter, one purple light, night-violet bands for the hardware; tabs on top, call bar under the thumb */
 :root{--bg:#fff;--tint:#f5f1fc;--ink:#1b0f33;--mut:#625779;--acc:#6d28d9;--acc-soft:#ede4fc;--glow:#b45cff;--wa:#0b7a40;--line:#e6dff3;--on:#fff;
   --font:Heebo,"Assistant",system-ui,Arial,sans-serif;color-scheme:light}
@@ -94,7 +101,7 @@ nav a[aria-current=page]{background:var(--ink);color:#fff}
 
 .cards{display:grid;gap:18px;margin-top:22px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
 .card{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
-.card img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.card img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
 .card div{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
 .card p{color:var(--mut)}
 .card ul{margin:0;padding:0 18px 0 0;font-size:16px}
@@ -107,7 +114,7 @@ nav a[aria-current=page]{background:var(--ink);color:#fff}
 
 .gear{display:grid;gap:16px;margin-top:22px;grid-template-columns:repeat(2,minmax(0,1fr))}
 .gear figure{margin:0;background:#fff;border-radius:18px;overflow:hidden;color:var(--ink);border:1px solid var(--line)}
-.gear img{width:100%;aspect-ratio:1;object-fit:contain}
+.gear img{width:100%;height:auto;aspect-ratio:1;object-fit:contain}
 .gear figcaption{padding:12px 14px;font-size:15px;line-height:1.4}
 .gear figcaption b{display:block;font-size:17px}
 @media(min-width:760px){.gear{max-width:760px}}
@@ -320,7 +327,7 @@ body.staged{overflow:hidden}
 <header>
   <div class="wrap head">
     <div class="bar">
-      <a class="brand" href="#home"><img src="logo.webp" alt="GT Marketing" width="65" height="42">קופות רושמות<br>ומסופי אשראי</a>
+      <a class="brand" href="#home"><img src="pics/logo-s.webp" alt="GT Marketing" width="65" height="42">קופות רושמות<br>ומסופי אשראי</a>
       <a class="cust" href="#service">כבר לקוח?</a>
       <div class="tools">
         <a class="btn ghost" data-call>חיוג <span class="num" data-num></span></a>
@@ -344,12 +351,12 @@ body.staged{overflow:hidden}
   <section class="night" style="padding:0">
     <div class="wrap first">
       <div>
-        <h1>קופה רושמת שעובדת מהיום הראשון</h1>
+        <h1>קופה רושמת לעסק, שעובדת מהיום הראשון</h1>
         <p class="lead">GT Marketing מספקת קופות רושמות ומסופי אשראי לעסקים קטנים וגדולים. מגיעים אליכם, מתקינים, מדריכים את הצוות בעברית ונשארים זמינים בטלפון.</p>
         <div class="row"><a class="btn" href="#quote">לקבל הצעת מחיר</a><a class="btn ghost" data-call>חיוג <span class="num" data-num></span></a></div>
         <ul class="pills"><li>התקנה חינם</li><li>הדרכה בעברית</li><li>מסוף אשראי נייד</li><li>אדם אמיתי עונה לטלפון</li></ul>
       </div>
-      <img src="pics/eq-register.webp" alt="קופה ממוחשבת עם מסך מגע, מדפסת קבלות ומשקל" width="1040" height="780">
+      <img src="pics/eq-register.webp" srcset="pics/eq-register-720.webp 720w, pics/eq-register.webp 1040w" sizes="(min-width:900px) 530px, 95vw" alt="קופה ממוחשבת עם מסך מגע, מדפסת קבלות ומשקל" width="1040" height="780" fetchpriority="high">
     </div>
   </section>
 
@@ -394,8 +401,8 @@ body.staged{overflow:hidden}
 
   <section style="padding-block:22px">
     <div class="wrap">
-      <h2 style="font-size:21px">מידע לפי סוג עסק</h2>
-      <ul class="more-links"><li><a href="kupa-lebeit-kafe/">קופה לבית קפה</a></li><li><a href="kupa-lemisada/">קופה למסעדה</a></li><li><a href="masof-ashrai-nayad/">מסוף אשראי נייד</a></li></ul>
+      <h2 style="font-size:21px">קופה לפי סוג עסק</h2>
+      <ul class="more-links"><li><a href="kupa-lebeit-kafe/">קופה לבית קפה</a></li><li><a href="kupa-lemisada/">קופה למסעדה</a></li><li><a href="masof-ashrai-nayad/">מסוף אשראי נייד</a></li><li><a href="kupa-lemispara/">קופה למספרה</a></li><li><a href="kupa-lemakolet/">קופה למכולת</a></li></ul>
     </div>
   </section>
 
@@ -404,15 +411,15 @@ body.staged{overflow:hidden}
       <h2>שלושה פתרונות</h2>
       <p class="lead">לא חבילה מהמדף. מתאימים את הציוד לעסק ומתקינים אותו אצלכם.</p>
       <div class="cards">
-        <article class="card"><img src="pics/eq-new.webp" alt="קופה עם מסך מגע על מגירת מזומנים בדלפק" loading="lazy"><div>
-          <h3>קופה לעסק חדש</h3><p>פותחים חנות, בית קפה או מספרה? מגיעים עם הציוד, מתקינים ומדריכים.</p>
+        <article class="card"><img src="pics/eq-new.webp" srcset="pics/eq-new-640.webp 640w, pics/eq-new.webp 800w" sizes="(min-width:900px) 360px, 95vw" alt="קופה עם מסך מגע על מגירת מזומנים בדלפק" width="800" height="600" loading="lazy"><div>
+          <h3>קופה לעסק חדש</h3><p>פותחים חנות, <a href="kupa-lemakolet/">מכולת</a>, <a href="kupa-lebeit-kafe/">בית קפה</a>, <a href="kupa-lemisada/">מסעדה</a> או <a href="kupa-lemispara/">מספרה</a>? מגיעים עם הציוד, מתקינים ומדריכים.</p>
           <ul><li>קופה מותקנת ומוכנה לעבודה</li><li>הדרכה בעברית לכם ולצוות</li><li>אפשרות לחיבור מסוף אשראי</li></ul>
           <a class="btn ghost" href="#quote" data-need="קופה רושמת לעסק חדש">להצעת מחיר</a></div></article>
-        <article class="card"><img src="pics/eq-mobile.webp" alt="מסוף אשראי נייד לבן" loading="lazy"><div>
-          <h3>מסוף אשראי נייד</h3><p>סולקים ליד הלקוח: בשטח, במשלוחים, בדוכן או סביב השולחנות.</p>
+        <article class="card"><img src="pics/eq-mobile.webp" srcset="pics/eq-mobile-640.webp 640w, pics/eq-mobile.webp 800w" sizes="(min-width:900px) 360px, 95vw" alt="מסוף אשראי נייד לבן" width="800" height="600" loading="lazy"><div>
+          <h3>מסוף אשראי נייד</h3><p>סולקים ליד הלקוח: בשטח, במשלוחים, בדוכן או סביב השולחנות. <a href="masof-ashrai-nayad/">עוד על המסוף הנייד</a></p>
           <ul><li>סליקה גם רחוק מהקופה</li><li>התקנה והדרכה בעברית</li><li>כמסוף נוסף או כפתרון יחיד</li></ul>
           <a class="btn ghost" href="#quote" data-need="מסוף אשראי נייד">להצעת מחיר</a></div></article>
-        <article class="card"><img src="pics/eq-upgrade.webp" alt="מסוף אשראי על מעמד טעינה בדלפק" loading="lazy"><div>
+        <article class="card"><img src="pics/eq-upgrade.webp" srcset="pics/eq-upgrade-640.webp 640w, pics/eq-upgrade.webp 800w" sizes="(min-width:900px) 360px, 95vw" alt="מסוף אשראי על מעמד טעינה בדלפק" width="800" height="755" loading="lazy"><div>
           <h3>שדרוג והחלפת קופה</h3><p>הקופה הישנה מקרטעת או שהעסק גדל? מחליפים או משדרגים בלי לעצור את המכירות.</p>
           <ul><li>בדיקת הציוד הקיים והמלצה כנה</li><li>התקנה מתוזמנת סביב שעות העבודה</li><li>הדרכת צוות על המערכת החדשה</li></ul>
           <a class="btn ghost" href="#quote" data-need="שדרוג או החלפה של קופה קיימת">להצעת מחיר</a></div></article>
@@ -439,8 +446,8 @@ body.staged{overflow:hidden}
       <h2>מסופי אשראי, מקרוב</h2>
       <p class="lead">מסופים חכמים עם ממשק בעברית.</p>
       <div class="gear">
-        <figure><img src="pics/eq-synq-front.webp" alt="מסוף SYNQPAY עם מסך סליקה בעברית" loading="lazy"><figcaption><b>מסוף SYNQPAY</b>עסקה, ביטול ובירור יתרה בלחיצה.</figcaption></figure>
-        <figure><img src="pics/eq-synq-side.webp" alt="מסוף SYNQPAY מהצד, עם קורא כרטיסים" loading="lazy"><figcaption><b>סליקה בכל דרך</b>מגע, שבב ופס מגנטי, במסוף קטן שנכנס ליד.</figcaption></figure>
+        <figure><img src="pics/eq-synq-front.webp" srcset="pics/eq-synq-front-400.webp 400w, pics/eq-synq-front.webp 640w" sizes="(min-width:760px) 370px, 50vw" alt="מסוף SYNQPAY עם מסך סליקה בעברית" width="640" height="640" loading="lazy"><figcaption><b>מסוף SYNQPAY</b>עסקה, ביטול ובירור יתרה בלחיצה.</figcaption></figure>
+        <figure><img src="pics/eq-synq-side.webp" srcset="pics/eq-synq-side-400.webp 400w, pics/eq-synq-side.webp 640w" sizes="(min-width:760px) 370px, 50vw" alt="מסוף SYNQPAY מהצד, עם קורא כרטיסים" width="640" height="640" loading="lazy"><figcaption><b>סליקה בכל דרך</b>מגע, שבב ופס מגנטי, במסוף קטן שנכנס ליד.</figcaption></figure>
       </div>
     </div>
   </section>
@@ -758,7 +765,7 @@ body.staged{overflow:hidden}
     <p>דברו איתנו, ונגיד בכנות מה צריך ומה לא.</p>
     <div class="row"><a class="btn wa" data-wa target="_blank" rel="noopener">וואטסאפ ל־GT Marketing</a><a class="btn ghost" data-call>חיוג <span class="num" data-num></span></a></div>
     <p>לתמיכה: <a data-hot class="num" style="color:#fff"></a></p>
-    <p class="legal"><a href="kupa-lebeit-kafe/">קופה לבית קפה</a><a href="kupa-lemisada/">קופה למסעדה</a><a href="masof-ashrai-nayad/">מסוף אשראי נייד</a><a href="#service">שירות ללקוחות</a><a href="#accessibility">הצהרת נגישות</a><a href="#privacy">מדיניות פרטיות</a></p>
+    <p class="legal"><a href="kupa-lebeit-kafe/">קופה לבית קפה</a><a href="kupa-lemisada/">קופה למסעדה</a><a href="masof-ashrai-nayad/">מסוף אשראי נייד</a><a href="kupa-lemispara/">קופה למספרה</a><a href="kupa-lemakolet/">קופה למכולת</a><a href="#service">שירות ללקוחות</a><a href="#accessibility">הצהרת נגישות</a><a href="#privacy">מדיניות פרטיות</a></p>
     <small>© GT Marketing. הנתונים בהדגמה ובמסכים של GT קופה מומצאים.</small>
   </div>
   <picture><source media="(max-width:760px)" srcset="pics/night-tall.webp"><img src="pics/night-wide.webp" alt="" loading="lazy"></picture>
