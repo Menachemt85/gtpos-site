@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>בדיקת דואר | GT Marketing</title>
+</head>
+<body>
+<h1>בדיקת דואר לטופס</h1>
+<p>עמוד זמני. שולח פניית בדיקה אחת, מסומנת כבדיקה.</p>
+<form id="m">
+<label for="to">כתובת לקבלת הפנייה <input id="to" type="email" dir="ltr" required autocomplete="off"></label>
+<button type="submit">לשלוח פניית בדיקה</button>
+</form>
+<pre id="out" dir="ltr" role="status"></pre>
+<script>
+document.getElementById("m").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var out = document.getElementById("out");
+  out.textContent = "sending";
+  fetch("https://formsubmit.co/ajax/" + document.getElementById("to").value.trim(), {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+    body: JSON.stringify({
+      _subject: "בדיקה: פנייה מהאתר (לא לקוח אמיתי)",
+      "שם": "בדיקה מהאתר",
+      "טלפון": "000-0000000",
+      "עסק": "בדיקה",
+      "הערות": "זו פניית בדיקה מהאתר, לא לקוח."
+    })
+  }).then(function (r) { return r.text().then(function (t) { out.textContent = r.status + " " + t; }); })
+    .catch(function (err) { out.textContent = "error " + err; });
+});
+</script>
+</body>
+</html>
