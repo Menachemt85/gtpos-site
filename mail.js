@@ -11,7 +11,7 @@
   Array.prototype.forEach.call(document.querySelectorAll("#f-phone,#q-phone"), function () {
     var t = document.createElement("input");
     t.name = "company_url"; t.tabIndex = -1; t.autocomplete = "off"; t.setAttribute("aria-hidden", "true");
-    t.style.cssText = "position:absolute;left:-9999px;width:1px;height:1px;opacity:0";
+    t.style.cssText = "position:fixed;top:0;right:0;width:1px;height:1px;margin:0;padding:0;border:0;opacity:0;pointer-events:none";
     document.body.appendChild(t); traps.push(t);
   });
   function show(button, text) {
