@@ -1,8 +1,0 @@
-<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>בדיקת רוחב</title></head><body><pre id="o" dir="ltr">...</pre><script>
-var P=["","#privacy","#quote","#app","#demo","#service","kupa-lebeit-kafe/","kupa-lemisada/","masof-ashrai-nayad/","kupa-lemispara/","kupa-lemakolet/"],J=[],o=document.getElementById("o");o.textContent="";
-[360,412].forEach(function(w){P.forEach(function(p){J.push([w,p])})});
-(function next(){var j=J.shift();if(!j){o.textContent+="DONE\n";return}
-var f=document.createElement("iframe");f.style.cssText="border:0;height:800px;width:"+j[0]+"px";var s=j[1].split("#");f.src="./"+s[0]+"?bdika"+(s[1]?"#"+s[1]:"");
-f.onload=function(){setTimeout(function(){var d=f.contentDocument,e=d.documentElement,v=function(q){return [].filter.call(d.querySelectorAll(q),function(a){return a.getClientRects().length}).length};
-o.textContent+=[j[0],j[1]||"home","scroll "+e.scrollWidth+"/"+e.clientWidth,e.scrollWidth>e.clientWidth?"OVERFLOW":"ok","wa "+v("a[href^='https://wa.me']"),"tel "+v("a[href^='tel:']"),"form "+v("form"),"google "+d.querySelectorAll("script[src*=googletag]").length,"h1 "+v("h1")].join(" | ")+"\n";f.remove();next()},900)};document.body.appendChild(f)})();
-</script></body></html>
