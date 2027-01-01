@@ -7,6 +7,7 @@ window.GT_ADS = { id: "AW-18664265670", whatsapp: "xGBlCJnY4tcdEMav6MNF", call: 
   /* the demo screens report a fixed name and address, because their titles can hold what a visitor typed */
   var fixed = me && me.getAttribute("data-page"), last = location.href;
   [].forEach.call(document.querySelectorAll("[data-ads]"), function (p) { p.hidden = p.getAttribute("data-ads") !== (on ? "on" : "off"); });
+  if (on && !fixed) notice();
   if (!on || /[?&]bdika\b/.test(location.search)) return;
   window.dataLayer = window.dataLayer || [];
   window.gtag = function () { dataLayer.push(arguments); };
@@ -38,4 +39,25 @@ window.GT_ADS = { id: "AW-18664265670", whatsapp: "xGBlCJnY4tcdEMav6MNF", call: 
     if (label) gtag("event", "conversion", { send_to: c.id + "/" + label, transport_type: "beacon" });
     if (wa || tel) count(wa ? "whatsapp_click" : "phone_click", { transport_type: "beacon" }); /* the link itself is never sent: it holds the visitor's name and phone */
   }, true);
+  function notice() { /* one thin line above the call bar until it is closed; the demo screens go without it */
+    var key = "gt.cookies", dock = document.querySelector(".dock"), n = document.createElement("div"), st = document.createElement("style");
+    try { if (localStorage.getItem(key)) return; } catch (x) {}
+    st.textContent = "#cookies{position:fixed;inset-inline:0;bottom:0;z-index:29;display:flex;align-items:center;justify-content:center;gap:4px 14px;padding:1px 12px;background:#f5f1fc;color:#1b0f33;border-top:1px solid #e6dff3;font-size:13px;line-height:1.35}" +
+      "#cookies a{color:#6d28d9;display:inline-block;padding-block:6px}#cookies button{flex:none;min-height:42px;padding:4px 8px;border:0;background:none;color:#6d28d9;font-weight:700;font-size:14px}";
+    n.id = "cookies"; n.setAttribute("role", "region"); n.setAttribute("aria-label", "הודעה על עוגיות");
+    n.innerHTML = '<span>האתר משתמש בעוגיות למדידה ולפרסום. <a>פרטים</a></span><button type="button">הבנתי</button>';
+    n.querySelector("a").href = document.getElementById("privacy") || document.querySelector('[data-view="privacy"]') ? "#privacy" : "../#privacy";
+    n.querySelector("a").setAttribute("aria-label", "פרטים במדיניות הפרטיות");
+    function fit() { /* sit on top of the call bar, and leave room so the end of the page is not covered */
+      var d = dock ? dock.offsetHeight : 0;
+      n.style.bottom = d + "px"; document.body.style.paddingBottom = d + n.offsetHeight + "px";
+    }
+    n.querySelector("button").addEventListener("click", function () {
+      try { localStorage.setItem(key, "1"); } catch (x) {}
+      n.remove(); window.removeEventListener("resize", fit); document.body.style.paddingBottom = "";
+    });
+    document.head.appendChild(st); document.body.insertBefore(n, dock || null);
+    fit(); window.addEventListener("resize", fit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (n.parentNode) fit(); });
+  }
 })(window.GT_ADS);

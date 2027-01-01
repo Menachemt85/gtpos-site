@@ -726,7 +726,7 @@ body.staged{overflow:hidden}
   <section>
     <div class="wrap doc">
       <h1>מדיניות פרטיות</h1>
-      <p class="lead">מה האתר הזה אוסף, מה לא, ולמי פונים. עודכן ב־31.12.2026.</p>
+      <p class="lead">מה האתר הזה אוסף, מה לא, ולמי פונים. עודכן ב־1.1.2027.</p>
 
       <h2>מי מפעיל את האתר</h2>
       <p>GT Marketing, קופות רושמות ומסופי אשראי לעסקים. טלפון ווואטסאפ: <a data-call class="num" data-num></a>. תמיכה: <a data-hot class="num" data-num></a>.</p>
@@ -742,6 +742,7 @@ body.staged{overflow:hidden}
 
       <h2>מה נשמר בדפדפן שלכם</h2>
       <p data-ads="off">האתר לא שומר עוגיות (cookies).</p>
+      <p data-ads="on" hidden>כשסוגרים את ההודעה על העוגיות בתחתית האתר, הדפדפן זוכר את זה כדי שהיא לא תופיע שוב.</p>
       <p>ההדגמה, התרגול ומסכי המלצר והמטבח שומרים בדפדפן שלכם את מה שמקלידים בהם, כדי שיעבדו. אם פתחתם קופה עם המוצרים שלכם, שם העסק והמוצרים נשארים בדפדפן ולא נשלחים אלינו. כדי למחוק אותם מנקים את נתוני האתר בהגדרות הדפדפן. אל תקלידו בהדגמה פרטים של לקוחות אמיתיים.</p>
 
       <h2>מצלמה ומיקרופון בהדגמה</h2>
@@ -1040,7 +1041,7 @@ function openStage(src,title,from){
   document.body.classList.add("staged");behind(true);$("stage-x").focus();
   frame.addEventListener("load",function(){try{var d=this.contentDocument;d.addEventListener("keydown",function(e){if(e.key!=="Escape"||e.defaultPrevented)return;if(![].some.call(d.querySelectorAll("[role=dialog]"),function(x){return x.getClientRects().length}))closeStage()})}catch(x){}});
 }
-function behind(on){all("#skip,header,main,footer,.dock").forEach(function(x){x.inert=on})}
+function behind(on){all("#skip,header,main,footer,.dock,#cookies").forEach(function(x){x.inert=on})}
 function closeStage(quiet){
   if(!frame)return;
   frame.remove();frame=null;$("stage").hidden=true;document.body.classList.remove("staged");behind(false);clearDemo();
@@ -1071,6 +1072,6 @@ addEventListener("hashchange",show);
 show();
 })();
 </script>
-<script src="ads.js?v=2"></script>
+<script src="ads.js?v=3"></script>
 </body>
 </html>
