@@ -638,7 +638,7 @@ body.staged{overflow:hidden}
   <section>
     <div class="wrap">
       <h1>לקבל הצעת מחיר</h1>
-      <p class="lead">שם, טלפון וסוג עסק, ושולחים בוואטסאפ. בלי התחייבות.</p>
+      <p class="lead">שם, טלפון וסוג עסק, ושולחים. בלי התחייבות.</p>
       <div class="form">
         <label for="f-name">שם<input id="f-name" maxlength="60" autocomplete="name" placeholder="לדוגמה: דנה כהן"></label>
         <label for="f-phone">טלפון לחזרה<input id="f-phone" type="tel" dir="ltr" maxlength="20" autocomplete="tel" placeholder="05X-XXXXXXX"></label>
@@ -652,12 +652,10 @@ body.staged{overflow:hidden}
         <label for="f-more">עוד משהו שכדאי שנדע? (לא חובה)<textarea id="f-more" maxlength="300" placeholder="לדוגמה: פותחים בעוד שבועיים, שתי עמדות מכירה"></textarea></label>
         <details id="f-gear"><summary>לפרט ציוד (לא חובה)</summary><div id="counts"></div></details>
         </details>
-        <div class="row"><a class="btn wa" id="f-send" target="_blank" rel="noopener">לשלוח את הבקשה בוואטסאפ</a><button class="btn ghost" type="button" id="f-copy">להעתיק את הפרטים</button></div>
+        <div class="row"><button class="btn" type="button" id="f-send">לשלוח את הבקשה</button><button class="btn ghost" type="button" id="f-copy">להעתיק את הפרטים</button></div>
         <p class="said" id="f-said" role="status"></p>
-        <p data-mail="off">נפתחת הודעת וואטסאפ מוכנה, ונשאר רק ללחוץ "שלח". אפשר גם להתקשר: <a data-call class="num" data-num></a></p>
-        <p data-mail="on" hidden>נפתחת הודעת וואטסאפ מוכנה, ונשאר רק ללחוץ "שלח". כשממלאים טלפון, הפרטים נשלחים אלינו גם במייל. אפשר גם להתקשר: <a data-call class="num" data-num></a></p>
-        <p class="fine" data-mail="off">לא חובה לפי חוק למסור את הפרטים. הם מגיעים אל GT Marketing רק אם תשלחו את ההודעה, ומשמשים כדי לחזור אליכם עם הצעה. <a href="#privacy">מדיניות הפרטיות</a></p>
-        <p class="fine" data-mail="on" hidden>לא חובה לפי חוק למסור את הפרטים. כשלוחצים על השליחה ויש טלפון בטופס, הם נשלחים אל GT Marketing במייל דרך שירות FormSubmit, ובוואטסאפ אם תשלחו את ההודעה. הם משמשים כדי לחזור אליכם עם הצעה. <a href="#privacy">מדיניות הפרטיות</a></p>
+        <p>הפרטים נשלחים אלינו במייל, ונחזור אליכם. אפשר גם להתקשר: <a data-call class="num" data-num></a></p>
+        <p class="fine">לא חובה לפי חוק למסור את הפרטים. בלחיצה על השליחה הם נשלחים אל GT Marketing במייל, דרך שירות FormSubmit, ומשמשים כדי לחזור אליכם עם הצעה. <a href="#privacy">מדיניות הפרטיות</a></p>
       </div>
     </div>
   </section>
@@ -733,11 +731,9 @@ body.staged{overflow:hidden}
 
       <h2>טופס הצעת המחיר</h2>
       <p>לא חובה לפי חוק למסור פרטים, והמסירה תלויה ברצונכם. הפרטים שממלאים (שם, טלפון וסוג העסק, ואם רוצים גם שם העסק, עיר, מה צריך, ציוד והערות) לא נשלחים לשרת של האתר ולא נשמרים בו.</p>
-      <p data-mail="off">בלחיצה על השליחה נפתחת הודעת וואטסאפ עם הפרטים, והם מגיעים אל GT Marketing רק אם תשלחו אותה. אפשר גם להעתיק את הטקסט ולשלוח בדרך אחרת. אנחנו משתמשים בפרטים כדי לחזור אליכם עם הצעה. בלי טלפון או וואטסאפ לא נוכל לחזור אליכם.</p>
-      <p data-mail="on" hidden>בלחיצה על השליחה נפתחת הודעת וואטסאפ עם הפרטים, והם מגיעים אלינו בוואטסאפ רק אם תשלחו אותה. אם מילאתם טלפון, אותה לחיצה שולחת את הפרטים אלינו גם במייל, דרך שירות FormSubmit (formsubmit.co), שמעביר אותם אלינו לפי מדיניות הפרטיות שלו. אפשר גם להעתיק את הטקסט ולשלוח בדרך אחרת. אנחנו משתמשים בפרטים כדי לחזור אליכם עם הצעה. בלי טלפון או וואטסאפ לא נוכל לחזור אליכם.</p>
-      <p>ההודעה עוברת דרך וואטסאפ, שירות של חברת Meta, לפי מדיניות הפרטיות שלה.</p>
-      <p data-mail="off">בדפים לפי סוג עסק (בית קפה, מסעדה, מסוף נייד, מספרה ומכולת) יש טופס קצר יותר, שפועל באותה צורה: הוא רק פותח הודעת וואטסאפ מוכנה.</p>
-      <p data-mail="on" hidden>בדפים לפי סוג עסק (בית קפה, מסעדה, מסוף נייד, מספרה ומכולת) יש טופס קצר יותר, שפועל באותה צורה.</p>
+      <p>בלחיצה על השליחה הפרטים נשלחים אלינו במייל, דרך שירות FormSubmit (formsubmit.co), שמעביר אותם אלינו לפי מדיניות הפרטיות שלו. אם לא מתקבל אישור שנשלחו, מוצגים כפתור וואטסאפ וכפתור חיוג, והפרטים עוברים בוואטסאפ רק אם תשלחו שם את ההודעה. אפשר גם להעתיק את הטקסט ולשלוח בדרך אחרת. אנחנו משתמשים בפרטים כדי לחזור אליכם עם הצעה. בלי טלפון לא נוכל לחזור אליכם.</p>
+      <p>הודעה ששולחים בוואטסאפ עוברת דרך שירות של חברת Meta, לפי מדיניות הפרטיות שלה.</p>
+      <p>בדפים לפי סוג עסק (בית קפה, מסעדה, מסוף נייד, מספרה ומכולת) יש טופס קצר יותר, שפועל באותה צורה.</p>
       <p>גם כפתור הוואטסאפ בדף השירות ללקוחות רק פותח הודעה מוכנה. מה שתכתבו בה מגיע אלינו רק אם תשלחו אותה, ומשמש לטיפול בפנייה.</p>
 
       <h2>מה נשמר בדפדפן שלכם</h2>
@@ -754,7 +750,7 @@ body.staged{overflow:hidden}
 
       <h2>מדידה ופרסום ב־Google</h2>
       <p data-ads="off">כרגע אין באתר תג פרסום או מדידה. אם נוסיף תג של Google Ads, הוא ישמור עוגיות וידווח ל־Google על לחיצות על וואטסאפ ועל חיוג.</p>
-      <p data-ads="on" hidden>באתר פועלים שני כלים של Google. Google Analytics מראה לנו כמה מבקרים היו, מאיפה הגיעו, באילו דפים צפו ואם לחצו על וואטסאפ או על חיוג. Google Ads מראה לנו אילו מודעות עובדות. שניהם שומרים עוגיות בדפדפן ומעבירים ל־Google את הנתונים האלה, יחד עם כתובת ה־IP ופרטי הדפדפן והמכשיר. את מה שממלאים בטופס או מקלידים בהדגמה אנחנו לא שולחים ל־Google.</p>
+      <p data-ads="on" hidden>באתר פועלים שני כלים של Google. Google Analytics מראה לנו כמה מבקרים היו, מאיפה הגיעו, באילו דפים צפו, אם לחצו על וואטסאפ או על חיוג ואם שלחו את טופס הפנייה. Google Ads מראה לנו אילו מודעות עובדות. שניהם שומרים עוגיות בדפדפן ומעבירים ל־Google את הנתונים האלה, יחד עם כתובת ה־IP ופרטי הדפדפן והמכשיר. את מה שממלאים בטופס או מקלידים בהדגמה אנחנו לא שולחים ל־Google.</p>
       <p data-ads="on" hidden>אנחנו משתמשים גם ברימרקטינג: Google וספקי פרסום נוספים יכולים להציג לכם מודעות שלנו באתרים ובאפליקציות אחרים, לפי ביקורים קודמים שלכם כאן. לשם כך משמשות יחד עוגיות של האתר הזה ועוגיות של Google. אם אתם מחוברים לחשבון Google ואישרתם שם מודעות מותאמות אישית, Google יכולה לקשר את הביקור לחשבון שלכם.</p>
       <p data-ads="on" hidden>אפשר להפסיק את זה בכל רגע: מודעות מותאמות אישית מכבים ב<a href="https://adssettings.google.com/">הגדרות המודעות של Google</a>, את המדידה של Google Analytics חוסמים עם <a href="https://tools.google.com/dlpage/gaoptout">התוסף של Google לדפדפן</a>, ועוגיות חוסמים או מוחקים בהגדרות הדפדפן. עוד על <a href="https://policies.google.com/technologies/partner-sites">השימוש של Google במידע מאתרים</a>.</p>
 
@@ -790,7 +786,7 @@ body.staged{overflow:hidden}
 
 <script src="facts.js"></script>
 <script src="contact.js"></script>
-<script src="mail.js?v=2"></script>
+<script src="mail.js?v=3"></script>
 <script src="pack.js"></script>
 <script src="guide.js"></script>
 <script>
@@ -925,14 +921,14 @@ function message(){
   return lines.join("\n");
 }
 function showNeed(){var n=val("f-need"),p=$("f-picked");p.textContent=n?"נוסיף לבקשה: "+n:"";p.hidden=!n||$("f-extra").open}
-function link(){$("f-send").href=wa(message());$("f-said").textContent="";showNeed()}
+function link(){$("f-said").textContent="";showNeed()}
 F.forEach(function(id){$(id).addEventListener("input",link);$(id).addEventListener("change",link)});
 $("f-biz").onchange=function(){preset(this.value);drawPk();link()};
 $("f-gear").addEventListener("toggle",function(){gear=$("f-gear").open;link()});
 $("f-extra").addEventListener("toggle",showNeed);
-$("f-send").addEventListener("click",function(){if(window.GT_MAIL)GT_MAIL($("f-send"),val("f-phone"),message())});
+$("f-send").addEventListener("click",function(){if(window.GT_SEND)GT_SEND($("f-send"),val("f-phone"),message())});
 $("f-copy").onclick=function(){
-  var no=function(){$("f-said").textContent="ההעתקה לא עבדה כאן. אפשר לשלוח בוואטסאפ או להתקשר."};
+  var no=function(){$("f-said").textContent="ההעתקה לא עבדה כאן. אפשר ללחוץ על השליחה או להתקשר."};
   try{navigator.clipboard.writeText(message()).then(function(){$("f-said").textContent="הפרטים הועתקו."},no)}catch(e){no()}
 };
 function bootForm(s){
@@ -1072,6 +1068,6 @@ addEventListener("hashchange",show);
 show();
 })();
 </script>
-<script src="ads.js?v=3"></script>
+<script src="ads.js?v=4"></script>
 </body>
 </html>

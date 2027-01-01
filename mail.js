@@ -1,32 +1,58 @@
-/* a quote request also goes to the business by mail, once contact.js holds the address (stored reversed and encoded, not as text) */
+/* the enquiry forms send by mail only; contact.js holds the address (stored reversed and encoded, not as text).
+   WhatsApp never opens by itself: a button for it, and one to call, show only when the mail is not confirmed. */
 (function () {
-  var code = (window.GT_CONTACT || {}).mailCode;
+  var C = window.GT_CONTACT || {}, code = C.mailCode;
+  var num = String(C.wa || "").replace(/\D/g, "").replace(/^0/, "972");
   /* only on the site's own domain, which is the one the mail service was activated for */
-  if (!code || !/^(www\.kikopos\.co\.il|localhost)$/.test(location.hostname)) return;
-  var to = atob(code.split("").reverse().join(""));
+  var live = !!code && /^(www\.kikopos\.co\.il|localhost)$/.test(location.hostname);
+  var to = live ? atob(code.split("").reverse().join("")) : "";
   var last = "", sent = 0, traps = [];
-  var OK = "הפרטים נשלחו אלינו גם במייל.";
-  var FAIL = "לא קיבלנו אישור שהפרטים נשלחו במייל. כדי שהפנייה תגיע אלינו, ללחוץ \"שלח\" בהודעת הוואטסאפ שנפתחה.";
-  Array.prototype.forEach.call(document.querySelectorAll("[data-mail]"), function (el) { el.hidden = el.getAttribute("data-mail") !== "on"; });
+  var WAIT = "שולחים את הפנייה...";
+  var OK = "תודה, הפנייה נשלחה אלינו. נחזור אליכם.";
+  var PHONE = "כדי שנוכל לחזור אליכם, צריך למלא מספר טלפון.";
+  var FAIL = "לא קיבלנו אישור שהפנייה נשלחה. כדי שלא תלך לאיבוד, אפשר לשלוח אותה בוואטסאפ או להתקשר:";
   Array.prototype.forEach.call(document.querySelectorAll("#f-phone,#q-phone"), function () {
     var t = document.createElement("input");
     t.name = "company_url"; t.tabIndex = -1; t.autocomplete = "off"; t.setAttribute("aria-hidden", "true");
     t.style.cssText = "position:fixed;top:0;right:0;width:1px;height:1px;margin:0;padding:0;border:0;opacity:0;pointer-events:none";
     document.body.appendChild(t); traps.push(t);
   });
-  function show(button, text) {
-    var id = button.id + "-mail", p = document.getElementById(id);
-    if (!p) { p = document.createElement("p"); p.id = id; p.className = "said"; p.setAttribute("role", "status"); button.parentNode.insertAdjacentElement("afterend", p); }
-    p.textContent = text;
+  function box(button) { /* the status line and the two fallback buttons, under the send button */
+    var id = button.id + "-mail", b = document.getElementById(id);
+    if (b) return b;
+    b = document.createElement("div"); b.id = id;
+    var p = document.createElement("p"), row = document.createElement("div"), wa = document.createElement("a"), call = document.createElement("a");
+    p.className = "said"; p.setAttribute("role", "status"); row.className = "row";
+    wa.className = "btn wa"; wa.target = "_blank"; wa.rel = "noopener"; wa.textContent = "וואטסאפ";
+    call.className = "btn ghost"; call.href = "tel:+" + num; call.textContent = "חיוג";
+    row.appendChild(wa); row.appendChild(call); b.appendChild(p); b.appendChild(row);
+    button.parentNode.insertAdjacentElement("afterend", b);
+    return b;
   }
-  window.GT_MAIL = function (button, phone, text) {
-    if (traps.some(function (t) { return t.value; }) || phone.replace(/\D/g, "").length < 9) return show(button, "");
+  function show(button, message, text) {
+    var b = box(button), row = b.lastChild;
+    b.firstChild.textContent = message;
+    row.style.display = text ? "" : "none";
+    if (text) row.firstChild.href = "https://wa.me/" + num + "?text=" + encodeURIComponent(text);
+    /* keep the answer in sight above the call bar and the cookie line */
+    b.style.scrollMarginBottom = "140px"; b.scrollIntoView({ block: "nearest" });
+  }
+  window.GT_SEND = function (button, phone, text) {
+    if (traps.some(function (t) { return t.value; })) return;
+    if (phone.replace(/\D/g, "").length < 9) {
+      var field = document.getElementById(button.id.replace("send", "phone"));
+      show(button, PHONE); if (field) field.focus(); return;
+    }
+    if (!live || sent >= 3) return show(button, FAIL, text);
     if (text === last) return;
-    if (sent >= 3) return show(button, FAIL);
     last = text; sent++;
-    show(button, "");
-    var slow = setTimeout(function () { show(button, FAIL); }, 15000);
-    function end(ok) { clearTimeout(slow); if (!ok) last = ""; show(button, ok ? OK : FAIL); }
+    button.disabled = true; show(button, WAIT);
+    var slow = setTimeout(function () { button.disabled = false; show(button, FAIL, text); }, 20000);
+    function end(ok) {
+      clearTimeout(slow); button.disabled = false;
+      if (!ok) { last = ""; return show(button, FAIL, text); }
+      show(button, OK); if (window.GT_LEAD) window.GT_LEAD();
+    }
     fetch("https://formsubmit.co/ajax/" + to, {
       method: "POST", keepalive: true,
       headers: { "Content-Type": "application/json", "Accept": "application/json" },

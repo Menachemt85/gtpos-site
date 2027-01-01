@@ -32,10 +32,17 @@ window.GT_ADS = { id: "AW-18664265670", whatsapp: "xGBlCJnY4tcdEMav6MNF", call: 
   }
   function load() { var s = document.createElement("script"); s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + c.id; document.head.appendChild(s); }
   if (document.readyState === "complete") load(); else window.addEventListener("load", load, { once: true });
+  var waCounted = false;
+  window.GT_LEAD = function () { /* an enquiry form that went through by mail; nothing typed in it is sent to Google */
+    count("generate_lead");
+    /* Ads has no form action of its own, so it stays under the one that counted the form before */
+    if (!waCounted) gtag("event", "conversion", { send_to: c.id + "/" + c.whatsapp, transport_type: "beacon" });
+  };
   document.addEventListener("click", function (e) {
     var a = e.target.closest ? e.target.closest("a[href]") : null;
     if (!a || a.hasAttribute("data-service") || a.hasAttribute("data-hot")) return; /* support calls are not sales leads */
     var h = a.getAttribute("href"), wa = h.indexOf("https://wa.me/" + c.number) === 0, tel = h.indexOf("tel:+" + c.number) === 0, label = wa ? c.whatsapp : tel ? c.call : "";
+    if (wa) waCounted = true;
     if (label) gtag("event", "conversion", { send_to: c.id + "/" + label, transport_type: "beacon" });
     if (wa || tel) count(wa ? "whatsapp_click" : "phone_click", { transport_type: "beacon" }); /* the link itself is never sent: it holds the visitor's name and phone */
   }, true);
