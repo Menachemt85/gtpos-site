@@ -325,6 +325,9 @@ body.staged{overflow:hidden}
 .gear img{height:auto}
 .try>img{width:100%;max-width:260px;height:auto;justify-self:center;border:8px solid var(--ink);border-radius:30px}
 @media(min-width:860px){.try{grid-template-columns:1fr 1.6fr}}
+/* the menu has too many pages for one row: it wraps, and on a computer it gets a row of its own */
+@media(min-width:760px){nav{flex-wrap:wrap}}
+@media(min-width:1000px){.head{flex-wrap:wrap;row-gap:0}.head .brand{margin-inline-end:auto}.head nav{order:5;flex:1 0 100%;margin-inline-start:0;padding-bottom:8px}}
 </style>
 </head>
 <body>
@@ -348,6 +351,8 @@ body.staged{overflow:hidden}
       <a href="../kupa-lemispara/">מספרה</a>
       <a href="../kupa-lemakolet/">מכולת</a>
       <a href="../kupa-lehanut-bgadim/">חנות בגדים</a>
+      <a href="../kupa-lekiosk/">קיוסק</a>
+      <a href="../kupa-lehanut-yerakot/">חנות ירקות</a>
     </nav>
   </div>
 </header>
@@ -396,7 +401,7 @@ body.staged{overflow:hidden}
   <section>
     <div class="wrap">
       <h2>ומה אם העסק גדל?</h2>
-      <p class="lead">מי שעובר את התקרה עובר לעוסק מורשה, והכללים משתנים לפי סוג העסק.</p><p class="lead">בחנות, ככלל, סרט של קופה רושמת נדרש כשהמחזור עולה על 350,000 ₪ בשנה, או כשיש יותר משני מועסקים. סופרים גם את הבעלים ובני משפחה שעובדים בעסק. מתחת לזה אפשר לבחור בין קופה לספר פדיון יומי.</p><p class="lead">למסעדות ולנותני שירות יש כללים אחרים. אם כבר ברור שהעסק יגדל, כדאי לחשוב על זה לפני שקונים ציוד.</p>
+      <p class="lead">מי שעובר את התקרה עובר לעוסק מורשה, והכללים משתנים לפי סוג העסק.</p><p class="lead">בחנות, ככלל, סרט של קופה רושמת נדרש כשהמחזור בשנה הקודמת עלה על 350,000 ₪, או כשיש יותר משני מועסקים. סופרים גם את הבעלים ובני משפחה שעובדים בעסק. מתחת לזה אפשר לבחור בין קופה לספר פדיון יומי.</p><p class="lead">יש יוצאים מן הכלל: חנויות תכשיטים ותמרוקים, בתי מרקחת ואופטיקאים צריכים סרט קופה בכל גודל.</p><p class="lead">למסעדות ולנותני שירות יש כללים אחרים. אם כבר ברור שהעסק יגדל, כדאי לחשוב על זה לפני שקונים ציוד.</p>
     </div>
   </section>
 
@@ -433,7 +438,7 @@ body.staged{overflow:hidden}
   <section>
     <div class="wrap">
       <h2>עוד לפי סוג עסק</h2>
-      <ul class="more-links"><li><a href="../kupa-lebeit-kafe/">קופה לבית קפה</a></li><li><a href="../kupa-lemisada/">קופה למסעדה</a></li><li><a href="../masof-ashrai-nayad/">מסוף אשראי נייד</a></li><li><a href="../kupa-lemispara/">קופה למספרה</a></li><li><a href="../kupa-lemakolet/">קופה למכולת</a></li><li><a href="../kupa-lehanut-bgadim/">קופה לחנות בגדים</a></li><li><a href="../">לדף הבית</a></li></ul>
+      <ul class="more-links"><li><a href="../kupa-lebeit-kafe/">קופה לבית קפה</a></li><li><a href="../kupa-lemisada/">קופה למסעדה</a></li><li><a href="../masof-ashrai-nayad/">מסוף אשראי נייד</a></li><li><a href="../kupa-lemispara/">קופה למספרה</a></li><li><a href="../kupa-lemakolet/">קופה למכולת</a></li><li><a href="../kupa-lehanut-bgadim/">קופה לחנות בגדים</a></li><li><a href="../kupa-lekiosk/">קופה לקיוסק</a></li><li><a href="../kupa-lehanut-yerakot/">קופה לחנות ירקות</a></li><li><a href="../">לדף הבית</a></li></ul>
     </div>
   </section>
 </main>

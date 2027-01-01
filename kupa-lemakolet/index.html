@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>קופה למכולת ולקיוסק, עם משקל ומסוף אשראי | GT Marketing</title>
-<meta name="description" content="קופה רושמת למכולת, למינימרקט, לקיוסק ולחנות ירקות: מסך מגע, סורק ברקוד, משקל ומסוף אשראי. התקנה חינם והדרכה בעברית, בכל הארץ.">
+<title>קופה למכולת ולמינימרקט, עם משקל ומסוף אשראי | GT Marketing</title>
+<meta name="description" content="קופה רושמת למכולת ולמינימרקט: מסך מגע, סורק ברקוד, משקל ומסוף אשראי באותה עמדה. התקנה חינם והדרכה בעברית, בכל הארץ.">
 <link rel="icon" href="../icon.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="../icon.png">
 <link rel="canonical" href="https://www.kikopos.co.il/kupa-lemakolet/">
@@ -12,8 +12,8 @@
 <meta property="og:image" content="https://www.kikopos.co.il/pics/eq-register.webp">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="he_IL">
-<meta property="og:title" content="קופה למכולת ולקיוסק, עם משקל ומסוף אשראי | GT Marketing">
-<meta property="og:description" content="קופה רושמת למכולת, למינימרקט, לקיוסק ולחנות ירקות: מסך מגע, סורק ברקוד, משקל ומסוף אשראי. התקנה חינם והדרכה בעברית, בכל הארץ.">
+<meta property="og:title" content="קופה למכולת ולמינימרקט, עם משקל ומסוף אשראי | GT Marketing">
+<meta property="og:description" content="קופה רושמת למכולת ולמינימרקט: מסך מגע, סורק ברקוד, משקל ומסוף אשראי באותה עמדה. התקנה חינם והדרכה בעברית, בכל הארץ.">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "GT Marketing", "item": "https://www.kikopos.co.il/"}, {"@type": "ListItem", "position": 2, "name": "קופה למכולת", "item": "https://www.kikopos.co.il/kupa-lemakolet/"}]}</script>
 <link rel="preload" href="../fonts/heebo-hebrew.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/heebo-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -325,6 +325,9 @@ body.staged{overflow:hidden}
 .gear img{height:auto}
 .try>img{width:100%;max-width:260px;height:auto;justify-self:center;border:8px solid var(--ink);border-radius:30px}
 @media(min-width:860px){.try{grid-template-columns:1fr 1.6fr}}
+/* the menu has too many pages for one row: it wraps, and on a computer it gets a row of its own */
+@media(min-width:760px){nav{flex-wrap:wrap}}
+@media(min-width:1000px){.head{flex-wrap:wrap;row-gap:0}.head .brand{margin-inline-end:auto}.head nav{order:5;flex:1 0 100%;margin-inline-start:0;padding-bottom:8px}}
 </style>
 </head>
 <body>
@@ -348,6 +351,8 @@ body.staged{overflow:hidden}
       <a href="../kupa-lemispara/">מספרה</a>
       <a href="../kupa-osek-patur/">עוסק פטור</a>
       <a href="../kupa-lehanut-bgadim/">חנות בגדים</a>
+      <a href="../kupa-lekiosk/">קיוסק</a>
+      <a href="../kupa-lehanut-yerakot/">חנות ירקות</a>
     </nav>
   </div>
 </header>
@@ -356,7 +361,7 @@ body.staged{overflow:hidden}
   <section class="night" style="padding:0">
     <div class="wrap first">
       <div>
-        <h1>קופה למכולת, למינימרקט ולקיוסק</h1>
+        <h1>קופה למכולת ולמינימרקט</h1>
         <p class="lead">במכולת כל לקוח קונה קצת, והתור הוא מה שמרגישים. קופה רושמת עם סורק, משקל ומסוף אשראי באותה עמדה: סורקים, שוקלים, גובים, והלקוח הבא.</p>
         <div class="row"><a class="btn" href="#quote-form">להצעת מחיר למכולת</a><a class="btn ghost" href="https://wa.me/972524015940?text=%D7%94%D7%99%D7%99%20GT%20Marketing%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%A6%D7%A2%D7%AA%20%D7%9E%D7%97%D7%99%D7%A8%20%D7%9C%D7%A7%D7%95%D7%A4%D7%94%20%D7%9C%D7%9E%D7%9B%D7%95%D7%9C%D7%AA." target="_blank" rel="noopener">לשאול בוואטסאפ</a></div>
         <ul class="pills"><li>סורק ומשקל</li><li>התקנה חינם</li><li>הדרכה בעברית</li></ul>
@@ -375,7 +380,7 @@ body.staged{overflow:hidden}
   <section class="tint">
     <div class="wrap about">
       <div>
-        <h2>קופה רושמת עם משקל, גם לחנות ירקות</h2><p>בחנות ירקות, במעדנייה או אצל קצב, המשקל הוא חלק מהקופה ולא תוספת. הוא צריך לעמוד במקום שבו הלקוח רואה את המספר, וקרוב מספיק כדי לשקול בלי לעזוב את העמדה.</p><p>משקל שגובים לפיו צריך אימות של משרד הכלכלה לפני שמפעילים אותו בעסק, ואחר כך בדיקות חוזרות. כדאי לוודא את זה כשקונים משקל, ובמיוחד משקל יד שנייה.</p>
+        <h2>קופה רושמת עם משקל</h2><p>במכולת, במעדנייה או אצל קצב, המשקל הוא חלק מהקופה ולא תוספת. הוא צריך לעמוד במקום שבו הלקוח רואה את המספר, וקרוב מספיק כדי לשקול בלי לעזוב את העמדה.</p><p>משקל שגובים לפיו צריך אימות של משרד הכלכלה לפני שמפעילים אותו בעסק, ואחר כך בדיקות חוזרות. כדאי לוודא את זה כשקונים משקל, ובמיוחד משקל יד שנייה.</p>
       </div>
       <img src="../pics/eq-shop.webp" srcset="../pics/eq-shop-400.webp 400w, ../pics/eq-shop.webp 540w" sizes="340px" alt="בעל עסק שוקל תפוחים על קופה עם משקל" width="540" height="830" loading="lazy">
     </div>
@@ -404,8 +409,8 @@ body.staged{overflow:hidden}
 
   <section class="tint">
     <div class="wrap">
-      <h2>קופה לקיוסק ולפיצוצייה</h2>
-      <p class="lead">בקיוסק הכול קטן: הדלפק, הסכומים והזמן של הלקוח. לרוב מספיקים קופה, סורק ומסוף אשראי צמוד, ומשקל מוסיפים רק אם מוכרים לפי משקל.</p>
+      <h2>יש לכם קיוסק או חנות ירקות?</h2>
+      <p class="lead">בקיוסק הדלפק קטן, ויש פיקדון ושעות לילה: <a href="../kupa-lekiosk/">קופה לקיוסק</a>.</p><p class="lead">בחנות ירקות כמעט הכול עובר על המשקל, ויש שני שיעורי מע״מ: <a href="../kupa-lehanut-yerakot/">קופה לחנות ירקות</a>.</p>
     </div>
   </section>
 
@@ -442,7 +447,7 @@ body.staged{overflow:hidden}
   <section>
     <div class="wrap">
       <h2>עוד לפי סוג עסק</h2>
-      <ul class="more-links"><li><a href="../kupa-lebeit-kafe/">קופה לבית קפה</a></li><li><a href="../kupa-lemisada/">קופה למסעדה</a></li><li><a href="../masof-ashrai-nayad/">מסוף אשראי נייד</a></li><li><a href="../kupa-lemispara/">קופה למספרה</a></li><li><a href="../kupa-osek-patur/">קופה לעוסק פטור</a></li><li><a href="../kupa-lehanut-bgadim/">קופה לחנות בגדים</a></li><li><a href="../">לדף הבית</a></li></ul>
+      <ul class="more-links"><li><a href="../kupa-lebeit-kafe/">קופה לבית קפה</a></li><li><a href="../kupa-lemisada/">קופה למסעדה</a></li><li><a href="../masof-ashrai-nayad/">מסוף אשראי נייד</a></li><li><a href="../kupa-lemispara/">קופה למספרה</a></li><li><a href="../kupa-osek-patur/">קופה לעוסק פטור</a></li><li><a href="../kupa-lehanut-bgadim/">קופה לחנות בגדים</a></li><li><a href="../kupa-lekiosk/">קופה לקיוסק</a></li><li><a href="../kupa-lehanut-yerakot/">קופה לחנות ירקות</a></li><li><a href="../">לדף הבית</a></li></ul>
     </div>
   </section>
 </main>
