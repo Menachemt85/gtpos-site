@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>בדיקת רוחב</title><style>body{margin:8px;font:12px monospace}#show{display:flex;gap:10px}#show iframe{border:1px solid #999}</style></head><body><div id="show"></div><pre id="o" dir="ltr"></pre><script>
+var live=/live/.test(location.search),P=["","#privacy","#quote","#app","#demo","#service","kupa-lebeit-kafe/","kupa-lemisada/","masof-ashrai-nayad/","kupa-lemispara/","kupa-lemakolet/"],J=[],o=document.getElementById("o"),box=document.getElementById("show");
+[320,360,412,900].forEach(function(w){P.forEach(function(p){J.push([w,p])})});
+function put(w,p,h,where,cb){localStorage.removeItem("gt.cookies");var f=document.createElement("iframe"),s=p.split("#");f.style.cssText="height:"+h+"px;width:"+w+"px;flex:none";f.src="./"+s[0]+"?bdika"+(s[1]?"#"+s[1]:"");
+f.onload=function(){f.onload=null;var d=f.contentDocument;function go(){setTimeout(function(){cb(f,d)},700)}if(live)return go();var x=d.createElement("script");x.src="/bdika-ads.js";x.onload=go;d.body.appendChild(x)};where.appendChild(f)}
+put(360,"",640,box,function(){put(360,"kupa-lemispara/",640,box,function(){put(412,"#quote",640,box,function(f,d){d.defaultView.scrollTo(0,1e6);setTimeout(next,300)})})});
+function next(){var j=J.shift();if(!j){o.textContent+="DONE\n";return}
+put(j[0],j[1],780,document.body,function(f,d){var W=d.defaultView,e=d.documentElement,n=d.querySelector("#cookies"),k=d.querySelector(".dock"),r=n?n.getBoundingClientRect():{},q=k.getBoundingClientRect(),a=n&&n.querySelector("a");
+W.scrollTo({top:1e6,behavior:"instant"});var ft=d.querySelector("footer").getBoundingClientRect();
+var t=[j[0],j[1]||"home","scroll "+e.scrollWidth+"/"+e.clientWidth,e.scrollWidth>e.clientWidth?"OVERFLOW":"ok","note "+Math.round(r.height)+"px "+Math.round(r.top)+"-"+Math.round(r.bottom),"bar "+Math.round(q.top)+"-"+Math.round(q.bottom),k.offsetHeight&&r.bottom>q.top+.5?"COVERS":"clear","page end "+(ft.bottom<=r.top+1?"free":"HIDDEN "+Math.round(ft.bottom)),"link "+(a&&a.getAttribute("href"))];
+n.querySelector("button").click();t.push("closed "+!d.querySelector("#cookies"),"kept "+localStorage.getItem("gt.cookies"),"google "+d.querySelectorAll("script[src*=googletag]").length);o.textContent+=t.join(" | ")+"\n";f.remove();next()})}
+</script></body></html>
