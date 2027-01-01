@@ -115,6 +115,7 @@ nav a[aria-current=page]{background:var(--ink);color:#fff}
 .gear{display:grid;gap:16px;margin-top:22px;grid-template-columns:repeat(2,minmax(0,1fr))}
 .gear figure{margin:0;background:#fff;border-radius:18px;overflow:hidden;color:var(--ink);border:1px solid var(--line)}
 .gear img{width:100%;height:auto;aspect-ratio:1;object-fit:contain}
+.gear.up img{aspect-ratio:4/3;object-fit:cover}
 .gear figcaption{padding:12px 14px;font-size:15px;line-height:1.4}
 .gear figcaption b{display:block;font-size:17px}
 @media(min-width:760px){.gear{max-width:760px}}
@@ -367,23 +368,6 @@ body.staged{overflow:hidden}
     </div>
   </div>
 
-  <section style="padding-block:28px">
-    <div class="wrap">
-      <h2 style="margin-bottom:16px">במספרים</h2>
-      <ul class="nums">
-        <li class="big" data-fact="customers" hidden><small>מעל</small><b></b><span>לקוחות, מעסק קטן ועד רשת גדולה</span></li>
-        <li class="big" data-fact="years" hidden><small>מעל</small><b></b><span>שנות פעילות</span></li>
-        <li><b>0 ₪</b><span>על ההתקנה בבית העסק</span></li>
-        <li><b>40</b><span>ערים ויישובים ברשימת השירות</span></li>
-        <li><b>4</b><span>שלבים מהשיחה ועד שעובדים</span></li>
-      </ul>
-      <ul class="why">
-        <li><b>התקנה והדרכה בעברית</b><span>מגיעים לבית העסק ומדריכים את הצוות</span></li>
-        <li><b>תמיכה אנושית בטלפון</b><span>גם אחרי ההתקנה</span></li>
-      </ul>
-    </div>
-  </section>
-
   <section class="tint">
     <div class="wrap">
       <h2>איזה עסק יש לכם?</h2>
@@ -437,6 +421,19 @@ body.staged{overflow:hidden}
           <p class="lead">מכירות, שולחנות, מלאי, שעות עובדים ורווח במקום אחד. אפשר לנסות אותה כאן, בלי להירשם.</p>
           <div class="row"><a class="btn" href="#demo">לנסות את הקופה</a><a class="btn ghost" href="#app">מה יש בה</a></div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>הקופות, מקרוב</h2>
+      <p class="lead">לא כל עסק צריך את הכול. מתאימים את הציוד ומתקינים אצלכם.</p>
+      <div class="gear up">
+        <figure><img src="pics/reg-screen.webp" alt="מסך מגע של קופה, עם מקשי מספרים" width="560" height="420" loading="lazy"><figcaption><b>מסך מגע</b>בוחרים פריטים ומקלידים סכום ישר על המסך.</figcaption></figure>
+        <figure><img src="pics/reg-printer.webp" alt="מדפסת קבלות בעמדת קופה" width="416" height="312" loading="lazy"><figcaption><b>מדפסת קבלות</b>בתוך העמדה, מתחת למסך.</figcaption></figure>
+        <figure><img src="pics/reg-drawer.webp" alt="מגירת מזומנים עם מנעול מתחת למסך הקופה" width="480" height="360" loading="lazy"><figcaption><b>מגירת מזומנים</b>מגירה עם מנעול, מתחת למסך.</figcaption></figure>
+        <figure><img src="pics/reg-scale.webp" alt="משקל בעמדת קופה, עם תפוחים וצג משקל" width="460" height="345" loading="lazy"><figcaption><b>משקל</b>המשקל מופיע בצג בחזית. לחנות ירקות או קצבייה.</figcaption></figure>
       </div>
     </div>
   </section>
@@ -522,6 +519,23 @@ body.staged{overflow:hidden}
         <details><summary>כמה זה עולה?</summary><p>המחיר תלוי בסוג העסק ובציוד שמתאים לו. משאירים פרטים ומקבלים הצעת מחיר, בלי התחייבות.</p></details>
         <details><summary>הקופה הישנה שלי עדיין עובדת. כדאי לשדרג?</summary><p>לא תמיד. ספרו לנו מה יש לכם היום ומה מפריע, ונגיד בכנות אם כדאי לשדרג או להישאר עם מה שיש.</p></details>
       </div>
+    </div>
+  </section>
+
+  <section style="padding-block:28px">
+    <div class="wrap">
+      <h2 style="margin-bottom:16px">במספרים</h2>
+      <ul class="nums">
+        <li class="big" data-fact="customers" hidden><small>מעל</small><b></b><span>לקוחות, מעסק קטן ועד רשת גדולה</span></li>
+        <li class="big" data-fact="years" hidden><small>מעל</small><b></b><span>שנות פעילות</span></li>
+        <li><b>0 ₪</b><span>על ההתקנה בבית העסק</span></li>
+        <li><b>40</b><span>ערים ויישובים ברשימת השירות</span></li>
+        <li><b>4</b><span>שלבים מהשיחה ועד שעובדים</span></li>
+      </ul>
+      <ul class="why">
+        <li><b>התקנה והדרכה בעברית</b><span>מגיעים לבית העסק ומדריכים את הצוות</span></li>
+        <li><b>תמיכה אנושית בטלפון</b><span>גם אחרי ההתקנה</span></li>
+      </ul>
     </div>
   </section>
 </div>
