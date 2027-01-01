@@ -1,11 +1,12 @@
-/* the enquiry forms send by mail only; contact.js holds the address (stored reversed and encoded, not as text).
+/* the enquiry forms send by mail only, through a Google Apps Script web app in the business's own account;
+   the address it mails is fixed there and is not in the site.
    WhatsApp never opens by itself: a button for it, and one to call, show only when the mail is not confirmed. */
 (function () {
-  var C = window.GT_CONTACT || {}, code = C.mailCode;
+  var C = window.GT_CONTACT || {};
   var num = String(C.wa || "").replace(/\D/g, "").replace(/^0/, "972");
-  /* only on the site's own domain, which is the one the mail service was activated for */
-  var live = !!code && /^(www\.kikopos\.co\.il|localhost)$/.test(location.hostname);
-  var to = live ? atob(code.split("").reverse().join("")) : "";
+  var to = "https://script.google.com/macros/s/AKfycbw6cPB_oXMH3iLG4VzcI9gbSQyo1UgfAmyTc6u7Aj2pn2frZWpDrE6rbyxmeWHujWYnTg/exec";
+  /* only on the site's own addresses, so that copies of the site do not send */
+  var live = /^(www\.kikopos\.co\.il|kikopos\.up\.railway\.app|localhost)$/.test(location.hostname);
   var last = "", sent = 0, traps = [];
   var WAIT = "שולחים את הפנייה...";
   var OK = "תודה, הפנייה נשלחה אלינו. נחזור אליכם.";
@@ -48,17 +49,19 @@
     last = text; sent++;
     button.disabled = true; show(button, WAIT);
     var slow = setTimeout(function () { button.disabled = false; show(button, FAIL, text); }, 20000);
-    function end(ok) {
+    function end(status) {
       clearTimeout(slow); button.disabled = false;
-      if (!ok) { last = ""; return show(button, FAIL, text); }
-      show(button, OK); if (window.GT_LEAD) window.GT_LEAD();
+      /* "duplicate": this phone number was mailed in the last ten minutes */
+      if (status !== "sent" && status !== "duplicate") { last = ""; return show(button, FAIL, text); }
+      show(button, OK); if (status === "sent" && window.GT_LEAD) window.GT_LEAD();
     }
-    fetch("https://formsubmit.co/ajax/" + to, {
+    /* sent as plain text: the script cannot answer the browser's pre-check that a JSON type would start */
+    fetch(to, {
       method: "POST", keepalive: true,
-      headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify({ _subject: "בקשת הצעת מחיר מהאתר", "פנייה": text })
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ text: text, phone: phone })
     }).then(function (r) { return r.json(); })
-      .then(function (j) { end(String(j.success) === "true"); })
-      .catch(function () { end(false); });
+      .then(function (j) { end(j.status); })
+      .catch(function () { end(""); });
   };
 })();
