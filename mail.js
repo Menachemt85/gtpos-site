@@ -56,6 +56,13 @@
       /* "duplicate": this phone number was mailed in the last ten minutes */
       if (status !== "sent" && status !== "duplicate") { last = ""; return show(button, FAIL, text); }
       show(button, OK); if (status === "sent" && window.GT_LEAD) window.GT_LEAD();
+      thanks(text);
+    }
+    /* the thank-you page greets by the first name, which never leaves this tab. The short wait lets the count go out first */
+    function thanks(text) {
+      var m = /^שם: *([^\s—]{1,20})/m.exec(text);
+      try { if (m) sessionStorage.setItem("gt.toda", m[1]); } catch (x) {}
+      setTimeout(function () { location.assign(new URL("/toda/", location.href).href + (/[?&]bdika\b/.test(location.search) ? "?bdika" : "")); }, 700);
     }
     /* the second way. It answers true only when the enquiry is written down there */
     var also = fetch(crm, {
