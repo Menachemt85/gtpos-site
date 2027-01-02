@@ -58,6 +58,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);border-
 .cust{margin-inline-start:auto;display:inline-flex;align-items:center;min-height:44px;padding:4px 14px;border-radius:99px;border:1px solid var(--line);font-size:14px;font-weight:700;text-decoration:none;color:var(--ink);white-space:nowrap}
 .cust[aria-current=page]{background:var(--ink);color:#fff}
 @media(max-width:359px){.brand{font-size:13px;gap:6px}.brand img{height:34px}.cust{padding:4px 9px;font-size:13px}}
+.enter{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin:26px 0 34px;padding:20px;border:1px solid var(--line);border-radius:16px}.enter>div{flex:1 1 260px;min-width:0}.doc .enter h2{margin:0 0 4px}.doc .enter p{margin:0}
 .tools .btn{min-height:40px;padding:6px 14px;font-size:15px;white-space:nowrap}
 nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-bottom:8px}
 nav::-webkit-scrollbar{display:none}
@@ -69,6 +70,7 @@ nav a[aria-current=page]{background:var(--ink);color:#fff}
 @media(min-width:760px){.tools{display:flex}.dock{display:none}}
 @media(min-width:1000px) and (max-width:1139px){.head .tools .btn.ghost{display:none}}
 @media(min-width:1000px){.head{display:flex;align-items:center;gap:18px}.head .bar{flex:1}.head .bar{display:contents}.head .brand{order:1}.head nav{order:2;padding:0;margin-inline-start:12px}.head .cust{order:3}.head .tools{order:4}.head{min-height:66px}nav a{flex:none;padding:8px 14px;font-size:16px}}
+.cust.sign{display:none;margin-inline-start:0}@media(min-width:1160px){.cust.sign{display:inline-flex}.head .brand{flex:none}.head .cust{padding:4px 11px}.head nav a{padding:8px 9px}}
 
 /* hardware hero */
 .night{background:var(--ink);color:#fff}
@@ -330,6 +332,7 @@ body.staged{overflow:hidden}
     <div class="bar">
       <a class="brand" href="#home"><img src="pics/logo-s.webp" alt="GT Marketing" width="65" height="42">קופות רושמות<br>ומסופי אשראי</a>
       <a class="cust" href="#service">כבר לקוח?</a>
+      <a class="cust sign" href="https://kupa.kikopos.co.il/office">כניסת לקוחות</a>
       <div class="tools">
         <a class="btn ghost" data-call>חיוג <span class="num" data-num></span></a>
         <a class="btn" href="#quote">הצעת מחיר</a>
@@ -669,7 +672,7 @@ body.staged{overflow:hidden}
         <div class="row"><button class="btn" type="button" id="f-send">לשלוח את הבקשה</button><button class="btn ghost" type="button" id="f-copy">להעתיק את הפרטים</button></div>
         <p class="said" id="f-said" role="status"></p>
         <p>הפרטים נשלחים אלינו במייל, ונחזור אליכם. אפשר גם להתקשר: <a data-call class="num" data-num></a></p>
-        <p class="fine">לא חובה לפי חוק למסור את הפרטים. בלחיצה על השליחה הם נשלחים אל GT Marketing במייל, דרך שירות של Google, ומשמשים כדי לחזור אליכם עם הצעה. <a href="#privacy">מדיניות הפרטיות</a></p>
+        <p class="fine">לא חובה לפי חוק למסור את הפרטים. בלחיצה על השליחה הם נשלחים אל GT Marketing במייל, דרך שירות של Google, נכנסים למערכת ניהול הלקוחות שלנו, ומשמשים כדי לחזור אליכם עם הצעה. <a href="#privacy">מדיניות הפרטיות</a></p>
       </div>
     </div>
   </section>
@@ -680,8 +683,10 @@ body.staged{overflow:hidden}
 <div data-view="service" hidden>
   <section>
     <div class="wrap doc">
-      <h1>כבר לקוח? שירות ותמיכה</h1>
+      <h1>כבר לקוח?</h1>
       <p class="lead">תקלה, שאלה או שינוי בקופה או במסוף: פונים אלינו כאן.</p>
+      <div class="enter"><div><h2>כניסה לניהול הקופה</h2><p>דוחות, מוצרים, עובדים והגדרות של GT קופה, מכל טלפון או מחשב. נכנסים עם המייל והסיסמה של העסק.</p></div><a class="btn" href="https://kupa.kikopos.co.il/office">כניסת לקוחות</a></div>
+      <h2>שירות ותמיכה</h2>
       <div class="row" style="margin-top:22px"><a class="btn wa" data-service data-wa="בקשת שירות, לקוח קיים.&#10;שם העסק: &#10;מה קרה: " target="_blank" rel="noopener">וואטסאפ לשירות</a><a class="btn ghost" data-service data-hot-call>חיוג לתמיכה</a></div>
       <p style="margin-top:16px">מספר התמיכה: <a data-service data-hot class="num"></a></p>
       <p>כדאי לכתוב את שם העסק ומה קרה, ואם אפשר לצרף צילום של המסך.</p>
@@ -738,14 +743,14 @@ body.staged{overflow:hidden}
   <section>
     <div class="wrap doc">
       <h1>מדיניות פרטיות</h1>
-      <p class="lead">מה האתר הזה אוסף, מה לא, ולמי פונים. עודכן ב־1.1.2027.</p>
+      <p class="lead">מה האתר הזה אוסף, מה לא, ולמי פונים. עודכן ב־2.1.2027.</p>
 
       <h2>מי מפעיל את האתר</h2>
       <p>GT Marketing, קופות רושמות ומסופי אשראי לעסקים. טלפון ווואטסאפ: <a data-call class="num" data-num></a>. תמיכה: <a data-hot class="num" data-num></a>.</p>
 
       <h2>טופס הצעת המחיר</h2>
-      <p>לא חובה לפי חוק למסור פרטים, והמסירה תלויה ברצונכם. הפרטים שממלאים (שם, טלפון וסוג העסק, ואם רוצים גם שם העסק, עיר, מה צריך, ציוד והערות) לא נשלחים לשרת של האתר ולא נשמרים בו.</p>
-      <p>בלחיצה על השליחה הפרטים נשלחים אלינו במייל, דרך Google Apps Script בחשבון Google שלנו, ו־Google מטפלת בהם לפי מדיניות הפרטיות שלה. אם לא מתקבל אישור שנשלחו, מוצגים כפתור וואטסאפ וכפתור חיוג, והפרטים עוברים בוואטסאפ רק אם תשלחו שם את ההודעה. אפשר גם להעתיק את הטקסט ולשלוח בדרך אחרת. אנחנו משתמשים בפרטים כדי לחזור אליכם עם הצעה. בלי טלפון לא נוכל לחזור אליכם.</p>
+      <p>לא חובה לפי חוק למסור פרטים, והמסירה תלויה ברצונכם. הפרטים שממלאים (שם, טלפון וסוג העסק, ואם רוצים גם שם העסק, עיר, מה צריך, ציוד והערות) לא נשמרים בשרת של האתר.</p>
+      <p>בלחיצה על השליחה הפרטים נשלחים אלינו במייל, דרך Google Apps Script בחשבון Google שלנו, ו־Google מטפלת בהם לפי מדיניות הפרטיות שלה. הם נשלחים גם לשרת של GT קופה, שמאוחסן ב־Railway בהולנד, והוא מעביר אותם למערכת ניהול הלקוחות שלנו, Fireberry (פאוורלינק). בשרת הם נמחקים אחרי 30 יום, ואם לא הצלחנו להעביר אותם, אחרי 90 יום. אם לא מתקבל אישור שנשלחו, מוצגים כפתור וואטסאפ וכפתור חיוג, והפרטים עוברים בוואטסאפ רק אם תשלחו שם את ההודעה. אפשר גם להעתיק את הטקסט ולשלוח בדרך אחרת. אנחנו משתמשים בפרטים כדי לחזור אליכם עם הצעה. בלי טלפון לא נוכל לחזור אליכם.</p>
       <p>הודעה ששולחים בוואטסאפ עוברת דרך שירות של חברת Meta, לפי מדיניות הפרטיות שלה.</p>
       <p>בדפים לפי סוג עסק (בית קפה, מסעדה, מסוף נייד, מספרה ומכולת) יש טופס קצר יותר, שפועל באותה צורה.</p>
       <p>גם כפתור הוואטסאפ בדף השירות ללקוחות רק פותח הודעה מוכנה. מה שתכתבו בה מגיע אלינו רק אם תשלחו אותה, ומשמש לטיפול בפנייה.</p>
@@ -782,7 +787,7 @@ body.staged{overflow:hidden}
     <p>דברו איתנו, ונגיד בכנות מה צריך ומה לא.</p>
     <div class="row"><a class="btn wa" data-wa target="_blank" rel="noopener">וואטסאפ ל־GT Marketing</a><a class="btn ghost" data-call>חיוג <span class="num" data-num></span></a></div>
     <p>לתמיכה: <a data-hot class="num" style="color:#fff"></a></p>
-    <p class="legal"><a href="kupa-lebeit-kafe/">קופה לבית קפה</a><a href="kupa-lemisada/">קופה למסעדה</a><a href="masof-ashrai-nayad/">מסוף אשראי נייד</a><a href="kupa-lemispara/">קופה למספרה</a><a href="kupa-lemakolet/">קופה למכולת</a><a href="kupa-osek-patur/">קופה לעוסק פטור</a><a href="kupa-lehanut-bgadim/">קופה לחנות בגדים</a><a href="kupa-lekiosk/">קופה לקיוסק</a><a href="kupa-lehanut-yerakot/">קופה לחנות ירקות</a><a href="#service">שירות ללקוחות</a><a href="#accessibility">הצהרת נגישות</a><a href="#privacy">מדיניות פרטיות</a></p>
+    <p class="legal"><a href="kupa-lebeit-kafe/">קופה לבית קפה</a><a href="kupa-lemisada/">קופה למסעדה</a><a href="masof-ashrai-nayad/">מסוף אשראי נייד</a><a href="kupa-lemispara/">קופה למספרה</a><a href="kupa-lemakolet/">קופה למכולת</a><a href="kupa-osek-patur/">קופה לעוסק פטור</a><a href="kupa-lehanut-bgadim/">קופה לחנות בגדים</a><a href="kupa-lekiosk/">קופה לקיוסק</a><a href="kupa-lehanut-yerakot/">קופה לחנות ירקות</a><a href="https://kupa.kikopos.co.il/office">כניסת לקוחות</a><a href="#service">שירות ללקוחות</a><a href="#accessibility">הצהרת נגישות</a><a href="#privacy">מדיניות פרטיות</a></p>
     <small>© GT Marketing. הנתונים בהדגמה ובמסכים של GT קופה מומצאים.</small>
   </div>
   <picture><source media="(max-width:760px)" srcset="pics/night-tall.webp"><img src="pics/night-wide.webp" alt="" loading="lazy"></picture>
@@ -800,7 +805,7 @@ body.staged{overflow:hidden}
 
 <script src="facts.js"></script>
 <script src="contact.js"></script>
-<script src="mail.js?v=4"></script>
+<script src="mail.js?v=5"></script>
 <script src="pack.js"></script>
 <script src="guide.js"></script>
 <script>

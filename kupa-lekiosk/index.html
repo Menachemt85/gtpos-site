@@ -57,6 +57,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);border-
 .cust{margin-inline-start:auto;display:inline-flex;align-items:center;min-height:44px;padding:4px 14px;border-radius:99px;border:1px solid var(--line);font-size:14px;font-weight:700;text-decoration:none;color:var(--ink);white-space:nowrap}
 .cust[aria-current=page]{background:var(--ink);color:#fff}
 @media(max-width:359px){.brand{font-size:13px;gap:6px}.brand img{height:34px}.cust{padding:4px 9px;font-size:13px}}
+
 .tools .btn{min-height:40px;padding:6px 14px;font-size:15px;white-space:nowrap}
 nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-bottom:8px}
 nav::-webkit-scrollbar{display:none}
@@ -68,6 +69,7 @@ nav a[aria-current=page]{background:var(--ink);color:#fff}
 @media(min-width:760px){.tools{display:flex}.dock{display:none}}
 @media(min-width:1000px) and (max-width:1139px){.head .tools .btn.ghost{display:none}}
 @media(min-width:1000px){.head{display:flex;align-items:center;gap:18px}.head .bar{flex:1}.head .bar{display:contents}.head .brand{order:1}.head nav{order:2;padding:0;margin-inline-start:12px}.head .cust{order:3}.head .tools{order:4}.head{min-height:66px}nav a{flex:none;padding:8px 14px;font-size:16px}}
+.cust.sign{display:none;margin-inline-start:0}@media(min-width:1160px){.cust.sign{display:inline-flex}.head .brand{flex:none}.head .cust{padding:4px 11px}.head nav a{padding:8px 9px}}
 
 /* hardware hero */
 .night{background:var(--ink);color:#fff}
@@ -337,6 +339,7 @@ body.staged{overflow:hidden}
     <div class="bar">
       <a class="brand" href="../"><img src="../pics/logo-s.webp" alt="GT Marketing" width="65" height="42">קופות רושמות<br>ומסופי אשראי</a>
       <a class="cust" href="../#service">כבר לקוח?</a>
+      <a class="cust sign" href="https://kupa.kikopos.co.il/office">כניסת לקוחות</a>
       <div class="tools">
         <a class="btn ghost" href="tel:+972524015940">חיוג <span class="num">052-401-5940</span></a>
         <a class="btn" href="#quote-form">הצעת מחיר</a>
@@ -451,7 +454,7 @@ body.staged{overflow:hidden}
         <label for="q-biz">סוג העסק<select id="q-biz"><option>בית קפה</option><option>מסעדה</option><option>חנות</option><option selected>מכולת או קיוסק</option><option>מספרה או קליניקה</option><option>עסק בשטח או משלוחים</option><option>רשת או כמה סניפים</option><option>אחר</option></select></label>
         <div class="row"><button class="btn" type="button" id="q-send">לשלוח את הבקשה</button></div>
       </form>
-      <p class="fine" style="margin-top:12px">הפרטים נשלחים אלינו במייל, דרך שירות של Google, ונחזור אליכם.</p>
+      <p class="fine" style="margin-top:12px">הפרטים נשלחים אלינו במייל, דרך שירות של Google, ונכנסים למערכת ניהול הלקוחות שלנו. נחזור אליכם.</p>
       <p class="fine" style="margin-top:12px">אפשר גם להתקשר: <a class="num" href="tel:+972524015940">052-401-5940</a>. <a href="../#privacy">מדיניות פרטיות</a></p>
     </div>
   </section>
@@ -470,7 +473,7 @@ body.staged{overflow:hidden}
     <p>דברו איתנו, ונגיד בכנות מה צריך ומה לא.</p>
     <div class="row"><a class="btn wa" href="https://wa.me/972524015940?text=%D7%94%D7%99%D7%99%20GT%20Marketing%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%A6%D7%A2%D7%AA%20%D7%9E%D7%97%D7%99%D7%A8%20%D7%9C%D7%A7%D7%95%D7%A4%D7%94%20%D7%9C%D7%A7%D7%99%D7%95%D7%A1%D7%A7." target="_blank" rel="noopener">וואטסאפ ל־GT Marketing</a><a class="btn ghost" href="tel:+972524015940">חיוג <span class="num">052-401-5940</span></a></div>
     <p>לתמיכה: <a data-hot class="num" style="color:#fff" href="tel:1700705326">1-700-705-326</a></p>
-    <p class="legal"><a href="../#service">שירות ללקוחות</a><a href="../#accessibility">הצהרת נגישות</a><a href="../#privacy">מדיניות פרטיות</a></p>
+    <p class="legal"><a href="https://kupa.kikopos.co.il/office">כניסת לקוחות</a><a href="../#service">שירות ללקוחות</a><a href="../#accessibility">הצהרת נגישות</a><a href="../#privacy">מדיניות פרטיות</a></p>
     <small>© GT Marketing</small>
   </div>
   <picture><source media="(max-width:760px)" srcset="../pics/night-tall.webp"><img src="../pics/night-wide.webp" alt="" loading="lazy"></picture>
@@ -483,7 +486,7 @@ body.staged{overflow:hidden}
 </div>
 
 <script src="../contact.js"></script>
-<script src="../mail.js?v=4"></script>
+<script src="../mail.js?v=5"></script>
 <script src="../page.js?v=2"></script>
 <script src="../ads.js?v=4"></script>
 </body>

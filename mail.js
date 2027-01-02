@@ -1,10 +1,12 @@
-/* the enquiry forms send by mail only, through a Google Apps Script web app in the business's own account;
+/* the enquiry forms send by mail, through a Google Apps Script web app in the business's own account;
    the address it mails is fixed there and is not in the site.
+   The same enquiry also goes to the GT register's server, which puts it into the customer system (Fireberry). One of the two is enough for "sent".
    WhatsApp never opens by itself: a button for it, and one to call, show only when the mail is not confirmed. */
 (function () {
   var C = window.GT_CONTACT || {};
   var num = String(C.wa || "").replace(/\D/g, "").replace(/^0/, "972");
   var to = "https://script.google.com/macros/s/AKfycbw6cPB_oXMH3iLG4VzcI9gbSQyo1UgfAmyTc6u7Aj2pn2frZWpDrE6rbyxmeWHujWYnTg/exec";
+  var crm = "https://kupa.kikopos.co.il/api/lead";
   /* only on the site's own addresses, so that copies of the site do not send */
   var live = /^(www\.kikopos\.co\.il|kikopos\.up\.railway\.app|localhost)$/.test(location.hostname);
   var last = "", sent = 0, traps = [];
@@ -55,13 +57,25 @@
       if (status !== "sent" && status !== "duplicate") { last = ""; return show(button, FAIL, text); }
       show(button, OK); if (status === "sent" && window.GT_LEAD) window.GT_LEAD();
     }
+    /* the second way. It answers true only when the enquiry is written down there */
+    var also = fetch(crm, {
+      method: "POST", keepalive: true,
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ text: text, phone: phone, page: location.pathname + location.hash })
+    }).then(function (r) { return r.ok ? r.json() : {}; })
+      .then(function (j) { return j.status === "sent" || j.status === "duplicate"; })
+      .catch(function () { return false; });
     /* sent as plain text: the script cannot answer the browser's pre-check that a JSON type would start */
     fetch(to, {
       method: "POST", keepalive: true,
       headers: { "Content-Type": "text/plain;charset=utf-8" },
       body: JSON.stringify({ text: text, phone: phone })
     }).then(function (r) { return r.json(); })
-      .then(function (j) { end(j.status); })
-      .catch(function () { end(""); });
+      .then(function (j) { return j.status; })
+      .catch(function () { return ""; })
+      .then(function (status) {
+        if (status === "sent" || status === "duplicate") return end(status);
+        return also.then(function (yes) { end(yes ? "sent" : status); });
+      });
   };
 })();
